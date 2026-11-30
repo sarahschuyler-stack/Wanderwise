@@ -54,7 +54,7 @@ function fitLine(d) {
 }
 
 function metric(d) {
-  if (d.tab === 'flights') return `<span class="metric">${d.miles_per_dollar} miles per $1</span><span class="metric">${d.cents_per_mile}¢ per mile</span>`;
+  if (d.tab === 'flights') return `${d.miles_per_dollar >= 30 ? '<span class="metric unicorn">🦄 Unicorn: 30+ miles per $1</span>' : ''}<span class="metric">${d.miles_per_dollar} miles per $1</span><span class="metric">${d.cents_per_mile}¢ per mile</span>`;
   if (d.tab === 'cruises' && d.cruise) return `<span class="metric">${money(d.per_day_usd)} per person per day</span>`;
   if (d.per_night_usd) return `<span class="metric">${money(d.per_night_usd)} per person per night</span>`;
   return '';

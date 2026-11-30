@@ -7,7 +7,9 @@ import { FLORIDA, DESTINATIONS, milesBetween } from './places.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const UA = 'wanderwise-dealbot/1.0 (personal deal tracker; reads public RSS once a day)';
-const MIN_MILES_PER_DOLLAR = 20;
+const MIN_MILES_PER_DOLLAR = 20; // below this a flight is rejected
+const UNICORN_MILES_PER_DOLLAR = 30; // top tier: the "that can't be real" fares
+const tierOf = mpd => (mpd >= UNICORN_MILES_PER_DOLLAR ? 'unicorn' : 'steal');
 const MAX_CRUISE_PER_DAY = 40;
 const LEAD_LIFETIME_DAYS = 3; // fares in deal posts usually vanish within days
 const DROP_AFTER_DAYS = 7;
@@ -71,6 +73,7 @@ function flightFromPost(post, source, log) {
     price_basis: 'Round trip, per person, all taxes included, basic economy. Price as published by the source.',
     miles_total: miles,
     miles_per_dollar: Number(milesPerDollar.toFixed(1)),
+    tier: tierOf(milesPerDollar),
     cents_per_mile: Number(((price / miles) * 100).toFixed(2)),
     miles_note: 'Straight-line distance there and back. Connections add miles, so the real figure is at least this good.',
     book_url: post.link,
@@ -112,7 +115,7 @@ function digestLines(deals, siteUrl) {
   return [
     ...top.map((d, i) => {
       const metric = d.tab === 'flights' ? `${d.miles_per_dollar} mi/$` : d.tab === 'cruises' ? `$${d.per_day_usd}/day` : '';
-      const tag = d.status === 'verified' ? 'Verified' : 'Unverified lead';
+      const tag = (d.tier === 'unicorn' ? 'UNICORN 30+ mi/$, ' : '') + (d.status === 'verified' ? 'Verified' : 'Unverified lead');
       return `${i + 1}. ${d.title}: $${d.price_usd} pp, ${metric} [${tag}] ${d.book_url}`;
     }),
     siteUrl
@@ -175,12 +178,12 @@ async function main() {
     const stale = !old.manual && addDays(old.first_seen, DROP_AFTER_DAYS) < now;
     if (expired || stale || !passesRules(old)) continue;
     if (!(await stillAlive(old))) continue;
-    deals.push({ ...old, last_checked: iso(now) });
+    deals.push({ ...old, ...(old.tab === 'flights' ? { tier: tierOf(old.miles_total / old.price_usd) } : {}), last_checked: iso(now) });
   }
   for (const d of found.values()) if (new Date(d.expires.date + 'T23:59:59Z') >= now) deals.push(d);
   deals.sort((a, b) => score(b) - score(a));
 
-  const out = { updated_at: iso(now), rules: { min_miles_per_dollar: MIN_MILES_PER_DOLLAR, max_cruise_per_person_per_day_usd: MAX_CRUISE_PER_DAY }, source_status: log.sourceStatus, deals };
+  const out = { updated_at: iso(now), rules: { min_miles_per_dollar: MIN_MILES_PER_DOLLAR, unicorn_miles_per_dollar: UNICORN_MILES_PER_DOLLAR, max_cruise_per_person_per_day_usd: MAX_CRUISE_PER_DAY }, source_status: log.sourceStatus, deals };
   await writeFile(new URL('deals.json', ROOT), JSON.stringify(out, null, 2) + '\n');
 
   console.log(`Wrote ${deals.length} deals.`);

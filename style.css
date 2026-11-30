@@ -85,3 +85,5 @@ footer { max-width: 760px; margin: 0 auto; padding: 0 1rem 2rem; color: var(--mu
 .fit { margin-top: .6rem; padding: .5rem .7rem; border-radius: 10px; background: var(--gold-soft); font-size: .92rem; }
 .fit b { font-variant-numeric: tabular-nums; }
 .hidden-note { color: var(--muted); font-size: .85rem; margin: 0 0 1rem; }
+
+.metric.unicorn { background: var(--gold); color: #1d1500; }
