@@ -54,7 +54,7 @@ function fitLine(d) {
 }
 
 function metric(d) {
-  if (d.tab === 'flights') return `${d.miles_per_dollar >= 30 ? '<span class="metric unicorn">🦄 Unicorn: 30+ miles per $1</span>' : ''}<span class="metric">${d.miles_per_dollar} miles per $1</span><span class="metric">${d.cents_per_mile}¢ per mile</span>`;
+  if (d.tab === 'flights') return `${d.miles_per_dollar >= 30 ? '<span class="metric unicorn">🦄 Unicorn: 30+ miles per $1</span>' : d.miles_per_dollar < 20 ? '<span class="metric look">👀 Worth a look: 15 to 20 miles per $1</span>' : ''}<span class="metric">${d.miles_per_dollar} miles per $1</span><span class="metric">${d.cents_per_mile}¢ per mile</span>`;
   if (d.tab === 'cruises' && d.cruise) return `<span class="metric">${money(d.per_day_usd)} per person per day</span>`;
   if (d.per_night_usd) return `<span class="metric">${money(d.per_night_usd)} per person per night</span>`;
   return '';
@@ -122,7 +122,8 @@ function card(d, i) {
   </article>`;
 }
 
-const visible = () => state.deals.filter(d => d.tab === state.tab && (d.tab !== 'flights' || !d.origin || (me().airports || []).includes(d.origin)));
+const isLook = d => d.tab === 'flights' && d.miles_per_dollar < 20;
+const visible = () => state.deals.filter(d => d.tab === state.tab && (d.tab !== 'flights' || !d.origin || (me().airports || []).includes(d.origin))).sort((a, b) => isLook(a) - isLook(b));
 
 function renderMe() {
   const p = me();
@@ -146,7 +147,8 @@ function refresh() { saveBook(); renderMe(); render(); renderLoyalty(); }
 function render() {
   const list = visible();
   const hidden = state.deals.filter(d => d.tab === state.tab).length - list.length;
-  $('#deals').innerHTML = (list.length ? list.map(card).join('') : `<div class="empty">${EMPTY[state.tab]}</div>`) +
+  $('#deals').innerHTML = (list.some(d => !isLook(d)) ? '' : `<div class="empty">${EMPTY[state.tab]}</div>`) +
+    list.map((d, i) => (isLook(d) && (i === 0 || !isLook(list[i - 1])) ? '<h2 class="divider">Worth a look <small>15 to 20 miles per $1. Good, not gasp-worthy. Never in the top 5.</small></h2>' : '') + card(d, i)).join('') +
     (hidden ? `<p class="hidden-note">${hidden} more deal${hidden > 1 ? 's' : ''} hidden: not from ${esc(me().name)}'s airports. Tick more airports in the profile to see them.</p>` : '');
   document.querySelectorAll('.tabs button').forEach(b => {
     b.setAttribute('aria-selected', b.dataset.tab === state.tab);

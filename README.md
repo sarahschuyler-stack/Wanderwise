@@ -12,7 +12,7 @@ Near-free travel deals from Florida. Goal: 500 gold stars, one per trip actually
 
 ## Deal rules
 
-- Flights: at least 20 miles per $1, all in, from Florida. 30 or more earns the Unicorn tier. Miles are straight-line there and back.
+- Flights: at least 20 miles per $1, all in, from Florida. 30 or more earns the Unicorn tier. 15 to 20 lands in a separate "Worth a look" list that never reaches the top 5; under 15 is rejected. Miles are straight-line there and back.
 - Cruises: under $40 per person per day, fare + taxes + port fees + gratuities.
 - A price is "Verified" only when a person saw it on the booking page. Everything the robot finds is an "Unverified lead". No fare is ever invented or estimated.
 

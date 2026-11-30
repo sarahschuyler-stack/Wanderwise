@@ -7,9 +7,10 @@ import { FLORIDA, DESTINATIONS, milesBetween } from './places.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const UA = 'wanderwise-dealbot/1.0 (personal deal tracker; reads public RSS once a day)';
-const MIN_MILES_PER_DOLLAR = 20; // below this a flight is rejected
+const LOOK_MILES_PER_DOLLAR = 15; // below this a flight is rejected
+const MIN_MILES_PER_DOLLAR = 20; // the real bar: only these can make the top 5
 const UNICORN_MILES_PER_DOLLAR = 30; // top tier: the "that can't be real" fares
-const tierOf = mpd => (mpd >= UNICORN_MILES_PER_DOLLAR ? 'unicorn' : 'steal');
+const tierOf = mpd => (mpd >= UNICORN_MILES_PER_DOLLAR ? 'unicorn' : mpd >= MIN_MILES_PER_DOLLAR ? 'steal' : 'look');
 const MAX_CRUISE_PER_DAY = 40;
 const LEAD_LIFETIME_DAYS = 3; // fares in deal posts usually vanish within days
 const DROP_AFTER_DAYS = 7;
@@ -59,7 +60,7 @@ function flightFromPost(post, source, log) {
   const [lat, lon] = DESTINATIONS[destKey];
   const miles = Math.round(milesBetween(fl, { lat, lon }) * 2);
   const milesPerDollar = miles / price;
-  if (milesPerDollar < MIN_MILES_PER_DOLLAR) { log.rejected.push(`${post.title} -> ${milesPerDollar.toFixed(1)} mi/$`); return null; }
+  if (milesPerDollar < LOOK_MILES_PER_DOLLAR) { log.rejected.push(`${post.title} -> ${milesPerDollar.toFixed(1)} mi/$`); return null; }
 
   const seen = post.pubDate ? new Date(post.pubDate) : new Date();
   return {
@@ -98,7 +99,7 @@ function passesRules(d) {
     const total = c.fare_usd + c.taxes_fees_usd + c.gratuities_usd;
     return total / c.nights < MAX_CRUISE_PER_DAY;
   }
-  if (d.tab === 'flights') return d.miles_total / d.price_usd >= MIN_MILES_PER_DOLLAR;
+  if (d.tab === 'flights') return d.miles_total / d.price_usd >= LOOK_MILES_PER_DOLLAR;
   return true;
 }
 
@@ -107,10 +108,10 @@ async function stillAlive(deal) {
   catch { return true; } // a network hiccup is not proof the deal died
 }
 
-const score = d => (d.tab === 'flights' ? d.miles_per_dollar : d.tab === 'cruises' ? 1000 / (d.per_day_usd || 40) : 10) + (d.status === 'verified' ? 1000 : 0);
+const score = d => (d.tier === 'look' ? -500 : 0) + (d.tab === 'flights' ? d.miles_per_dollar : d.tab === 'cruises' ? 1000 / (d.per_day_usd || 40) : 10) + (d.status === 'verified' ? 1000 : 0);
 
 function digestLines(deals, siteUrl) {
-  const top = [...deals].sort((a, b) => score(b) - score(a)).slice(0, 5);
+  const top = deals.filter(d => d.tier !== 'look').sort((a, b) => score(b) - score(a)).slice(0, 5);
   if (!top.length) return ['No deals cleared the bar today. The bar stays where it is.', siteUrl];
   return [
     ...top.map((d, i) => {
@@ -183,13 +184,13 @@ async function main() {
   for (const d of found.values()) if (new Date(d.expires.date + 'T23:59:59Z') >= now) deals.push(d);
   deals.sort((a, b) => score(b) - score(a));
 
-  const out = { updated_at: iso(now), rules: { min_miles_per_dollar: MIN_MILES_PER_DOLLAR, unicorn_miles_per_dollar: UNICORN_MILES_PER_DOLLAR, max_cruise_per_person_per_day_usd: MAX_CRUISE_PER_DAY }, source_status: log.sourceStatus, deals };
+  const out = { updated_at: iso(now), rules: { worth_a_look_miles_per_dollar: LOOK_MILES_PER_DOLLAR, min_miles_per_dollar: MIN_MILES_PER_DOLLAR, unicorn_miles_per_dollar: UNICORN_MILES_PER_DOLLAR, max_cruise_per_person_per_day_usd: MAX_CRUISE_PER_DAY }, source_status: log.sourceStatus, deals };
   await writeFile(new URL('deals.json', ROOT), JSON.stringify(out, null, 2) + '\n');
 
   console.log(`Wrote ${deals.length} deals.`);
   log.sourceStatus.forEach(s => console.log(`  ${s.ok ? 'ok  ' : 'FAIL'} ${s.name}: ${s.note}`));
   if (log.skipped.length) console.log(`Skipped (add city to scripts/places.mjs):\n  ${log.skipped.join('\n  ')}`);
-  console.log(`Rejected by the 20 mi/$ rule: ${log.rejected.length}`);
+  console.log(`Rejected, under 15 mi/$: ${log.rejected.length}`);
 
   const [owner, name] = profile.repo.split('/');
   if (!process.argv.includes('--no-digest')) await sendDigest(digestLines(deals, `https://${owner}.github.io/${name}/`));
