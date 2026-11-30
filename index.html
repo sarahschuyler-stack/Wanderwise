@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Wanderwise</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>Wanderwise</h1>
+      <p class="tag">Near-free travel from Florida. Only the "that can't be real" ones.</p>
+    </div>
+    <div class="stars" aria-live="polite">
+      <div class="stars-count"><span class="star">★</span> <span id="star-count">0</span> of <span id="star-goal">500</span></div>
+      <div class="bar"><div id="star-bar"></div></div>
+      <div class="stars-label">trips booked</div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Deal types">
+    <button role="tab" data-tab="flights" aria-selected="true">Flights <span class="n"></span></button>
+    <button role="tab" data-tab="cruises" aria-selected="false">Cruises <span class="n"></span></button>
+    <button role="tab" data-tab="allinclusive" aria-selected="false">All-Inclusives <span class="n"></span></button>
+    <button role="tab" data-tab="other" aria-selected="false">Other <span class="n"></span></button>
+  </nav>
+
+  <main>
+    <p id="updated" class="updated"></p>
+    <section id="deals" aria-live="polite"></section>
+
+    <section class="panel">
+      <h2>Check by hand</h2>
+      <p class="muted">These sites block robots or have no public feed. One tap each.</p>
+      <ul id="manual" class="links"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>Loyalty</h2>
+      <div id="loyalty"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Source health</h2>
+      <ul id="health" class="links"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Prices marked "Unverified lead" came from a deal post, not the booking page. Confirm before you celebrate.</p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+name: Daily deals
+
+on:
+  schedule:
+    # GitHub cron runs in UTC. 6am Eastern is 10:00 UTC in summer and 11:00 UTC in winter,
+    # so both are scheduled and the guard below lets only the right one through.
+    - cron: '0 10 * * *'
+    - cron: '0 11 * * *'
+  workflow_dispatch:
+    inputs:
+      deploy_only:
+        description: Redeploy the page without searching for deals
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: wanderwise-site
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.guard.outputs.go }}
+    steps:
+      - id: guard
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "$(TZ=America/New_York date +%H)" = "06" ]; then
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.guard.outputs.go == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.guard.outputs.go == 'true'
+        with:
+          node-version: 22
+      - name: Find deals, re-check old ones, send top 5
+        if: steps.guard.outputs.go == 'true' && github.event_name != 'push' && inputs.deploy_only != true
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          DIGEST_TO: ${{ secrets.DIGEST_TO }}
+          DIGEST_FROM: ${{ secrets.DIGEST_FROM }}
+        run: node scripts/update.mjs
+      - name: Commit deals.json
+        if: steps.guard.outputs.go == 'true' && github.event_name != 'push' && inputs.deploy_only != true
+        run: |
+          git config user.name "wanderwise-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add deals.json
+          git diff --cached --quiet || git commit -m "Daily deal update"
+          git push
+
+  deploy:
+    needs: update
+    if: needs.update.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Collect site files
+        run: |
+          mkdir _site
+          cp index.html style.css app.js deals.json stars.json profile.json sources.json _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

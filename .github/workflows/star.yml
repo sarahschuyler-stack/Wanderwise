@@ -1,0 +1,49 @@
+name: Gold star
+
+# "We booked it!" opens a pre-filled issue. When the repo owner submits it, this adds a star.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: wanderwise-stars
+  cancel-in-progress: false
+
+jobs:
+  star:
+    if: startsWith(github.event.issue.title, 'Booked:') && github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add the star
+        env:
+          TITLE: ${{ github.event.issue.title }}
+          NUMBER: ${{ github.event.issue.number }}
+          CREATED: ${{ github.event.issue.created_at }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const s = JSON.parse(fs.readFileSync("stars.json", "utf8"));
+            const issue = Number(process.env.NUMBER);
+            if (!s.stars.some(x => x.issue === issue)) {
+              s.stars.push({ trip: process.env.TITLE.replace(/^Booked:\s*/, ""), booked_at: process.env.CREATED, issue });
+              fs.writeFileSync("stars.json", JSON.stringify(s, null, 2) + "\n");
+            }
+            fs.appendFileSync(process.env.GITHUB_ENV, `COUNT=${s.stars.length}\nGOAL=${s.goal}\n`);
+          '
+          git config user.name "wanderwise-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add stars.json
+          git diff --cached --quiet || git commit -m "Gold star #${COUNT}"
+          git push
+      - name: Celebrate, close, redeploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue close "${{ github.event.issue.number }}" --repo "${{ github.repository }}" --comment "Gold star ${COUNT} of ${GOAL}. Bon voyage!"
+          gh workflow run daily.yml --repo "${{ github.repository }}" --ref main -f deploy_only=true

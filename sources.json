@@ -1,0 +1,25 @@
+{
+  "automated": [
+    { "id": "theflightdeal", "name": "The Flight Deal", "type": "rss", "url": "https://www.theflightdeal.com/feed/" },
+    { "id": "fly4free", "name": "Fly4Free", "type": "rss", "url": "https://www.fly4free.com/feed/" }
+  ],
+  "manual": [
+    { "tab": "flights", "name": "Google Flights Explore from Orlando", "url": "https://www.google.com/travel/explore?q=flights%20from%20MCO", "why": "No public feed; blocks automated access" },
+    { "tab": "flights", "name": "Google Flights Explore from Tampa", "url": "https://www.google.com/travel/explore?q=flights%20from%20TPA", "why": "No public feed; blocks automated access" },
+    { "tab": "flights", "name": "Southwest Low Fare Calendar", "url": "https://www.southwest.com/air/low-fare-calendar/", "why": "Blocks automated access" },
+    { "tab": "flights", "name": "Secret Flying (USA departures)", "url": "https://www.secretflying.com/usa-deals/", "why": "Feed sits behind a bot challenge" },
+    { "tab": "flights", "name": "Going (free tier)", "url": "https://www.going.com/", "why": "Email newsletter only" },
+    { "tab": "flights", "name": "JGOOT (free tier)", "url": "https://www.jgoot.com/", "why": "Email newsletter only" },
+    { "tab": "cruises", "name": "Vacations To Go 90-Day Ticker", "url": "https://www.vacationstogo.com/ticker.cfm", "why": "Could not be reached by the job; check by hand" },
+    { "tab": "cruises", "name": "CruisePlum last-minute deals", "url": "https://www.cruiseplum.com/", "why": "Deals load inside the page; no stable public feed found yet" },
+    { "tab": "cruises", "name": "Carnival deals", "url": "https://www.carnival.com/cruise-deals", "why": "Blocks automated access" },
+    { "tab": "cruises", "name": "Royal Caribbean last-minute", "url": "https://www.royalcaribbean.com/cruise-deals/last-minute-cruises", "why": "Blocks automated access" },
+    { "tab": "cruises", "name": "MSC deals", "url": "https://www.msccruisesusa.com/cruise-deals", "why": "Blocks automated access" },
+    { "tab": "cruises", "name": "Norwegian deals", "url": "https://www.ncl.com/cruise-deals", "why": "Blocks automated access" },
+    { "tab": "allinclusive", "name": "Hyatt all-inclusive (Inclusive Collection)", "url": "https://www.hyatt.com/inclusive-collection", "why": "Award space needs a search on Hyatt's site" },
+    { "tab": "allinclusive", "name": "Booking.com deals", "url": "https://www.booking.com/deals/index.html", "why": "Blocks automated access" },
+    { "tab": "allinclusive", "name": "Travelzoo Top 20", "url": "https://www.travelzoo.com/top20/", "why": "Could not be reached by the job; check by hand" },
+    { "tab": "other", "name": "Chase transfer partners and bonuses", "url": "https://www.chase.com/personal/credit-cards/ultimate-rewards", "why": "Live bonuses show only when signed in" },
+    { "tab": "other", "name": "Repositioning cruises (Vacations To Go)", "url": "https://www.vacationstogo.com/repositioning_cruises.cfm", "why": "Could not be reached by the job; check by hand" }
+  ]
+}

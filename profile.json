@@ -1,0 +1,43 @@
+{
+  "repo": "sarahschuyler-stack/wanderwise",
+  "travelers": null,
+  "home_airports": ["MCO", "TPA"],
+  "also_check_airports": ["SFB", "PIE", "MIA", "FLL"],
+  "cruise_ports": ["Port Canaveral", "Tampa", "Miami", "Fort Lauderdale"],
+  "chase_portal_cents_per_point": 1.25,
+  "companion": {
+    "program": "Southwest Companion Pass",
+    "active": null,
+    "expires": null
+  },
+  "loyalty": [
+    {
+      "program": "Chase Ultimate Rewards",
+      "status": "Sapphire cardholder",
+      "next_tier": null,
+      "unlocks": "Transfers 1:1 to Southwest, United, Hyatt, Air France/KLM, British Airways, Virgin Atlantic and others",
+      "cheapest_path": null,
+      "check_url": "https://www.chase.com/personal/credit-cards/ultimate-rewards"
+    },
+    {
+      "program": "Southwest Rapid Rewards",
+      "status": null,
+      "next_tier": "Companion Pass",
+      "unlocks": "A named companion flies with you for taxes only, on cash and points tickets",
+      "cheapest_path": "Check the current qualifying points requirement and any card sign-up offers on Southwest's page",
+      "check_url": "https://www.southwest.com/rapidrewards/tiers-companion-pass"
+    },
+    {
+      "program": "Cruise loyalty",
+      "status": null,
+      "next_tier": null,
+      "unlocks": null,
+      "cheapest_path": "Several cruise lines match status from other lines or hotel programs. Confirm on the line's own page before counting on it.",
+      "check_url": "https://www.msccruisesusa.com/manage-booking/msc-voyagers-club/status-match"
+    }
+  ],
+  "status_match_links": [
+    { "label": "MSC Voyagers Club status match", "url": "https://www.msccruisesusa.com/manage-booking/msc-voyagers-club/status-match" },
+    { "label": "StatusMatcher (community reports)", "url": "https://www.statusmatcher.com/" }
+  ]
+}

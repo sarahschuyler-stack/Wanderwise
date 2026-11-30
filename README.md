@@ -1,0 +1,35 @@
+# Wanderwise
+
+Near-free travel deals from Florida. Goal: 500 gold stars, one per trip actually booked.
+
+## How it works
+
+- `index.html`, `style.css`, `app.js`: the static page (Flights, Cruises, All-Inclusives, Other).
+- `deals.json`: written by the daily job. `stars.json`: one entry per booked trip.
+- `profile.json`: your loyalty status, companion pass, traveler count. Edit by hand.
+- `sources.json`: feeds the job reads, plus the "check by hand" links.
+- `scripts/update.mjs`: reads feeds, applies the rules, re-checks old deals, sends the top 5.
+
+## Deal rules
+
+- Flights: at least 20 miles per $1, all in, from Florida. Miles are straight-line there and back.
+- Cruises: under $40 per person per day, fare + taxes + port fees + gratuities.
+- A price is "Verified" only when a person saw it on the booking page. Everything the robot finds is an "Unverified lead". No fare is ever invented or estimated.
+
+## Adding a deal you verified yourself
+
+Add an object to `deals` in `deals.json` with `"manual": true`, `"status": "verified"` and a `verified_at` timestamp. Cruises need a `cruise` block (`fare_usd`, `taxes_fees_usd`, `gratuities_usd`, `nights`) and `per_day_usd`. Manual deals stay until their `expires.date` and are dropped if they break the rules.
+
+## One-time setup
+
+1. Settings > Pages > Source: **GitHub Actions**. (Pages on a private repo needs a paid GitHub plan; otherwise make the repo public.)
+2. Optional secrets for the morning top 5 (Settings > Secrets and variables > Actions):
+   - `SLACK_WEBHOOK_URL`, or
+   - `RESEND_API_KEY` and `DIGEST_TO` (and `DIGEST_FROM` once you have a verified sender).
+3. Create an issue label named `booked`.
+
+The job runs daily at 6am Eastern. Run it any time from Actions > Daily deals > Run workflow.
+
+## Gold stars
+
+"We booked it!" opens a pre-filled issue. Submit it and the Gold star workflow adds the trip to `stars.json`. Only issues opened by the repo owner count.
