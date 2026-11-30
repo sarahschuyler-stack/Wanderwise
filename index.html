@@ -28,6 +28,39 @@
   </nav>
 
   <main>
+    <details class="panel me" id="me">
+      <summary>Fitting deals for <b id="me-name">Me</b> <span id="me-sum" class="muted"></span></summary>
+      <div class="me-pick">
+        <label>Traveler profile
+          <select id="me-select"></select>
+        </label>
+        <button type="button" class="btn ghost" id="me-new">+ New</button>
+        <button type="button" class="btn ghost" id="me-del">Delete</button>
+      </div>
+      <form id="me-form" class="me-form" autocomplete="off">
+        <label>Profile name <input name="name" type="text" maxlength="30"></label>
+        <label>Travelers <input name="travelers" type="number" inputmode="numeric" min="1" max="12"></label>
+        <label>Chase points <input name="chase_points" type="number" inputmode="numeric" min="0" placeholder="0"></label>
+        <label>Chase card
+          <select name="chase_cpp">
+            <option value="0">No Chase card</option>
+            <option value="1">1¢ per point in portal</option>
+            <option value="1.25">Sapphire Preferred (1.25¢)</option>
+            <option value="1.5">Sapphire Reserve (1.5¢)</option>
+          </select>
+        </label>
+        <label>Southwest points <input name="southwest_points" type="number" inputmode="numeric" min="0" placeholder="0"></label>
+        <label>Hyatt points <input name="hyatt_points" type="number" inputmode="numeric" min="0" placeholder="0"></label>
+        <label>Southwest Companion Pass
+          <select name="companion_active"><option value="">No</option><option value="yes">Yes</option></select>
+        </label>
+        <label>Pass expires <input name="companion_expires" type="date"></label>
+        <label class="wide">Cruise status <input name="cruise_status" type="text" maxlength="80" placeholder="e.g. Carnival Gold, MSC Silver, or none yet"></label>
+        <fieldset class="wide"><legend>Will fly from</legend><div id="me-airports" class="chips"></div></fieldset>
+      </form>
+      <p class="muted small">Saved in this browser only, so it stays private and each phone keeps its own. Change it any time and every card re-does its math.</p>
+    </details>
+
     <p id="updated" class="updated"></p>
     <section id="deals" aria-live="polite"></section>
 
