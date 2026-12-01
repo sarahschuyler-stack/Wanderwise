@@ -17,6 +17,10 @@ Near-free travel deals from Florida. Goal: 500 gold stars, one per trip actually
 - Cruises: under $40 per person per day, fare + taxes + port fees + gratuities.
 - A price is "Verified" only when a person saw it on the booking page. Everything the robot finds is an "Unverified lead". No fare is ever invented or estimated.
 
+## Miami and Fort Lauderdale
+
+Deals from MIA or FLL show for a profile that has not ticked those airports only if they still reach 20 miles per $1 after adding that profile's own estimate of the cost of getting there (default $100 per person, round trip; change it in the profile panel).
+
 ## Adding a deal you verified yourself
 
 Add an object to `deals` in `deals.json` with `"manual": true`, `"status": "verified"` and a `verified_at` timestamp. Cruises need a `cruise` block (`fare_usd`, `taxes_fees_usd`, `gratuities_usd`, `nights`) and `per_day_usd`. Manual deals stay until their `expires.date` and are dropped if they break the rules.

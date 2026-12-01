@@ -17,7 +17,7 @@ const KEY = 'wanderwise.profiles';
 const ALL_AIRPORTS = ['MCO', 'TPA', 'SFB', 'PIE', 'MIA', 'FLL'];
 let book = { active: 0, list: [] };
 const me = () => book.list[book.active] || book.list[0];
-const blank = name => ({ name, travelers: 1, chase_points: '', chase_cpp: '1.25', southwest_points: '', hyatt_points: '', companion_active: '', companion_expires: '', cruise_status: '', airports: ['MCO', 'TPA'] });
+const blank = name => ({ name, travelers: 1, chase_points: '', chase_cpp: '1.25', southwest_points: '', hyatt_points: '', companion_active: '', companion_expires: '', cruise_status: '', south_fl_cost: '100', airports: ['MCO', 'TPA'] });
 function loadBook(profile) {
   try { const saved = JSON.parse(localStorage.getItem(KEY)); if (saved && saved.list && saved.list.length) book = saved; } catch {}
   if (!book.list.length) {
@@ -28,6 +28,7 @@ function loadBook(profile) {
     book = { active: 0, list: [first] };
   }
   if (!book.list[book.active]) book.active = 0;
+  book.list.forEach(p => { if (p.south_fl_cost === undefined) p.south_fl_cost = '100'; });
 }
 const saveBook = () => { try { localStorage.setItem(KEY, JSON.stringify(book)); } catch {} };
 const passLive = p => p.companion_active === 'yes' && (!p.companion_expires || new Date(p.companion_expires + 'T23:59:59') >= new Date());
@@ -43,6 +44,10 @@ function party(d) {
 function fitLine(d) {
   const p = me(), t = party(d), cpp = +p.chase_cpp, have = +p.chase_points || 0;
   const parts = [];
+  if (d.tab === 'flights' && SOUTH.includes(d.origin) && southCost() != null) {
+    const all = d.price_usd + southCost(), mpd = (d.miles_total / all).toFixed(1);
+    parts.push(`${worthTheTrek(d) ? '<b>Too good to pass up:</b> still' : 'After getting to ' + d.origin + ':'} ${mpd} miles per $1 once your ${money(southCost())} trip to ${d.origin} is added (${money(all)} per person in all).`);
+  }
   if (t.n > 1 || t.pass) parts.push(`For ${t.n} traveler${t.n > 1 ? 's' : ''}: <b>${money(t.total)}</b>${t.pass ? " plus the companion's taxes (Companion Pass covers one seat)" : ''}.`);
   if (cpp > 0 && have > 0) {
     const need = Math.ceil(t.total / (cpp / 100));
@@ -135,7 +140,13 @@ const matches = (d, f) => {
   if (f.tier && d.tab === 'flights' && d.miles_per_dollar < +f.tier) return false;
   return true;
 };
-const fromAirports = d => d.tab !== 'flights' || !d.origin || (me().airports || []).includes(d.origin);
+// Miami and Fort Lauderdale deals show without ticking those airports only when they are still a
+// Steal (20+ miles per $1) after adding the profile's own estimate of what it costs to get there.
+const SOUTH = ['MIA', 'FLL'];
+const southCost = () => (me().south_fl_cost === '' || me().south_fl_cost == null ? null : +me().south_fl_cost);
+const ticked = d => (me().airports || []).includes(d.origin);
+const worthTheTrek = d => d.tab === 'flights' && SOUTH.includes(d.origin) && southCost() != null && d.miles_total / (d.price_usd + southCost()) >= 20;
+const fromAirports = d => d.tab !== 'flights' || !d.origin || ticked(d) || worthTheTrek(d);
 const searchName = f => [f.q || 'Anywhere', f.max ? `under $${f.max}` : '', f.tier ? `${f.tier}+ mi/$` : ''].filter(Boolean).join(', ');
 function renderSaved() {
   $('#saved').innerHTML = searches.length
@@ -171,7 +182,7 @@ function render() {
   renderSaved();
   $('#deals').innerHTML = (list.some(d => !isLook(d)) ? '' : `<div class="empty">${EMPTY[state.tab]}</div>`) +
     list.map((d, i) => (isLook(d) && (i === 0 || !isLook(list[i - 1])) ? '<h2 class="divider">Worth a look <small>15 to 20 miles per $1. Good, not gasp-worthy. Never in the top 5.</small></h2>' : '') + card(d, i)).join('') +
-    (hidden ? `<p class="hidden-note">${hidden} more deal${hidden > 1 ? 's' : ''} hidden: not from ${esc(me().name)}'s airports. Tick more airports in the profile to see them.</p>` : '');
+    (hidden ? `<p class="hidden-note">${hidden} more deal${hidden > 1 ? 's' : ''} hidden: not from ${esc(me().name)}'s airports, and not still a Steal after the cost of getting there. Tick more airports in the profile to see them.</p>` : '');
   document.querySelectorAll('.tabs button').forEach(b => {
     b.setAttribute('aria-selected', b.dataset.tab === state.tab);
     const n = state.deals.filter(d => d.tab === b.dataset.tab).length;
