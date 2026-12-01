@@ -17,18 +17,22 @@ const KEY = 'wanderwise.profiles';
 const ALL_AIRPORTS = ['MCO', 'TPA', 'SFB', 'PIE', 'MIA', 'FLL'];
 let book = { active: 0, list: [] };
 const me = () => book.list[book.active] || book.list[0];
-const blank = name => ({ name, travelers: 1, chase_points: '', chase_cpp: '1.25', southwest_points: '', hyatt_points: '', companion_active: '', companion_expires: '', cruise_status: '', south_fl_cost: '100', airports: ['MCO', 'TPA'] });
+const blank = name => ({ name, travelers: 2, chase_points: '', chase_cpp: '1.25', southwest_points: '', hyatt_points: '', companion_active: '', companion_expires: '', cruise_status: '', car_cost_home: '90', car_cost_south: '160', airports: ['MCO', 'TPA'] });
 function loadBook(profile) {
   try { const saved = JSON.parse(localStorage.getItem(KEY)); if (saved && saved.list && saved.list.length) book = saved; } catch {}
   if (!book.list.length) {
     const first = blank('Me');
-    first.travelers = profile.travelers || 1;
+    first.travelers = profile.travelers || 2;
     first.chase_cpp = String(profile.chase_portal_cents_per_point || 1.25);
     first.airports = profile.home_airports || first.airports;
     book = { active: 0, list: [first] };
   }
   if (!book.list[book.active]) book.active = 0;
-  book.list.forEach(p => { if (p.south_fl_cost === undefined) p.south_fl_cost = '100'; });
+  book.list.forEach(p => { // profiles saved before car costs existed
+    if (p.car_cost_home !== undefined) return;
+    p.car_cost_home = '90'; p.car_cost_south = '160'; delete p.south_fl_cost;
+    if (p.name === 'Me' && +p.travelers === 1) p.travelers = 2;
+  });
 }
 const saveBook = () => { try { localStorage.setItem(KEY, JSON.stringify(book)); } catch {} };
 const passLive = p => p.companion_active === 'yes' && (!p.companion_expires || new Date(p.companion_expires + 'T23:59:59') >= new Date());
@@ -40,15 +44,21 @@ function party(d) {
   const paying = pass ? n - 1 : n;
   return { n, pass, paying, total: d.price_usd * paying };
 }
+// Whole-trip cash for the party: fares plus the car cost of reaching the airport.
+function doorToDoor(d) {
+  const v = d.tab === 'flights' && d.origin ? me()[['MIA', 'FLL'].includes(d.origin) ? 'car_cost_south' : 'car_cost_home'] : '';
+  return v === '' || v == null ? null : party(d).total + +v;
+}
 
 function fitLine(d) {
   const p = me(), t = party(d), cpp = +p.chase_cpp, have = +p.chase_points || 0;
   const parts = [];
-  if (d.tab === 'flights' && SOUTH.includes(d.origin) && southCost() != null) {
-    const all = d.price_usd + southCost(), mpd = (d.miles_total / all).toFixed(1);
-    parts.push(`${worthTheTrek(d) ? '<b>Too good to pass up:</b> still' : 'After getting to ' + d.origin + ':'} ${mpd} miles per $1 once your ${money(southCost())} trip to ${d.origin} is added (${money(all)} per person in all).`);
+  if (d.tab === 'flights' && getThere(d) != null) {
+    const all = d.price_usd + getThere(d), mpd = (d.miles_total / all).toFixed(1);
+    const lead = worthTheTrek(d) && !ticked(d) ? '<b>Too good to pass up:</b> still' : mpd >= 20 ? 'Door to door: still' : 'Door to door:';
+    parts.push(`${lead} ${mpd} miles per $1 once ${money(getThere(d))} each for getting to ${esc(d.origin)} is added (${money(all)} per person in all).`);
   }
-  if (t.n > 1 || t.pass) parts.push(`For ${t.n} traveler${t.n > 1 ? 's' : ''}: <b>${money(t.total)}</b>${t.pass ? " plus the companion's taxes (Companion Pass covers one seat)" : ''}.`);
+  if (t.n > 1 || t.pass) parts.push(`For ${t.n} traveler${t.n > 1 ? 's' : ''}: <b>${money(t.total)}</b> in fares${t.pass ? " plus the companion's taxes (Companion Pass covers one seat)" : ''}${doorToDoor(d) != null ? `, <b>${money(doorToDoor(d))}</b> with the car` : ''}.`);
   if (cpp > 0 && have > 0) {
     const need = Math.ceil(t.total / (cpp / 100));
     parts.push(have >= need
@@ -143,9 +153,13 @@ const matches = (d, f) => {
 // Miami and Fort Lauderdale deals show without ticking those airports only when they are still a
 // Steal (20+ miles per $1) after adding the profile's own estimate of what it costs to get there.
 const SOUTH = ['MIA', 'FLL'];
-const southCost = () => (me().south_fl_cost === '' || me().south_fl_cost == null ? null : +me().south_fl_cost);
+// The profile's car cost (gas, tolls, parking) for reaching the airport, split across the travelers.
+const getThere = d => {
+  const v = me()[SOUTH.includes(d.origin) ? 'car_cost_south' : 'car_cost_home'];
+  return v === '' || v == null ? null : +v / Math.max(1, +me().travelers || 1);
+};
 const ticked = d => (me().airports || []).includes(d.origin);
-const worthTheTrek = d => d.tab === 'flights' && SOUTH.includes(d.origin) && southCost() != null && d.miles_total / (d.price_usd + southCost()) >= 20;
+const worthTheTrek = d => d.tab === 'flights' && SOUTH.includes(d.origin) && getThere(d) != null && d.miles_total / (d.price_usd + getThere(d)) >= 20;
 const fromAirports = d => d.tab !== 'flights' || !d.origin || ticked(d) || worthTheTrek(d);
 const searchName = f => [f.q || 'Anywhere', f.max ? `under $${f.max}` : '', f.tier ? `${f.tier}+ mi/$` : ''].filter(Boolean).join(', ');
 function renderSaved() {

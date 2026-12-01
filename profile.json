@@ -1,6 +1,6 @@
 {
   "repo": "sarahschuyler-stack/Wanderwise",
-  "travelers": null,
+  "travelers": 2,
   "home_airports": ["MCO", "TPA"],
   "also_check_airports": ["SFB", "PIE", "MIA", "FLL"],
   "cruise_ports": ["Port Canaveral", "Tampa", "Miami", "Fort Lauderdale"],

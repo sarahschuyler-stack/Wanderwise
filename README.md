@@ -17,9 +17,9 @@ Near-free travel deals from Florida. Goal: 500 gold stars, one per trip actually
 - Cruises: under $40 per person per day, fare + taxes + port fees + gratuities.
 - A price is "Verified" only when a person saw it on the booking page. Everything the robot finds is an "Unverified lead". No fare is ever invented or estimated.
 
-## Miami and Fort Lauderdale
+## Getting to the airport
 
-Deals from MIA or FLL show for a profile that has not ticked those airports only if they still reach 20 miles per $1 after adding that profile's own estimate of the cost of getting there (default $100 per person, round trip; change it in the profile panel).
+Each profile holds its own estimate of the car cost (gas, tolls, parking, round trip) for MCO/TPA and for MIA/FLL. It is split across the travelers and shown on every flight as a door-to-door figure. Deals from MIA or FLL show for a profile that has not ticked those airports only if they still reach 20 miles per $1 with that cost added. Defaults are placeholders ($90 and $160 per car); change them in the profile panel.
 
 ## Adding a deal you verified yourself
 

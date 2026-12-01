@@ -55,9 +55,13 @@
           <select name="companion_active"><option value="">No</option><option value="yes">Yes</option></select>
         </label>
         <label>Pass expires <input name="companion_expires" type="date"></label>
-        <label class="wide">Getting to Miami or Fort Lauderdale costs (round trip, per person, your estimate)
-          <input name="south_fl_cost" type="number" inputmode="numeric" min="0" placeholder="e.g. 100">
+        <label>Getting to MCO or TPA: car total, round trip
+          <input name="car_cost_home" type="number" inputmode="numeric" min="0" placeholder="gas + parking">
         </label>
+        <label>Getting to MIA or FLL: car total, round trip
+          <input name="car_cost_south" type="number" inputmode="numeric" min="0" placeholder="gas + parking">
+        </label>
+        <p class="muted small wide">Your own estimate of gas, tolls and parking for the whole car. It gets split across the travelers and added to every flight.</p>
         <label class="wide">Cruise status <input name="cruise_status" type="text" maxlength="80" placeholder="e.g. Carnival Gold, MSC Silver, or none yet"></label>
         <fieldset class="wide"><legend>Will fly from</legend><div id="me-airports" class="chips"></div></fieldset>
       </form>
