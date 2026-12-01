@@ -191,7 +191,12 @@ async function main() {
   const before = new Map((previous.deals || []).map(d => [d.id, d.title]));
   const after = new Map(deals.map(d => [d.id, d.title]));
   const history = await readJson('history.json').catch(() => []);
-  history.unshift({
+  const added = [...after].filter(([id]) => !before.has(id));
+  const removed = [...before].filter(([id]) => !after.has(id));
+  const sourceDown = log.sourceStatus.some(s => !s.ok);
+  // Hourly runs only earn a line in the thread when something happened; the morning run always does.
+  const worthLogging = added.length || removed.length || sourceDown || process.argv.includes('--morning') || !history.length;
+  if (worthLogging) history.unshift({
     at: iso(now),
     total: deals.length,
     top_tier: deals.filter(d => d.tier !== 'look').length,

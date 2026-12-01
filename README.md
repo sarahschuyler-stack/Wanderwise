@@ -29,7 +29,7 @@ Add an object to `deals` in `deals.json` with `"manual": true`, `"status": "veri
    - `RESEND_API_KEY` and `DIGEST_TO` (and `DIGEST_FROM` once you have a verified sender).
 3. Create an issue label named `booked`.
 
-The job runs daily at 6am Eastern. Run it any time from Actions > Daily deals > Run workflow.
+The hunt runs every hour. The 6am Eastern run also sends the top 5. The Iterations thread gets a line each morning and whenever a deal appears or drops out. Run it any time from Actions > Daily deals > Run workflow.
 
 ## Gold stars
 

@@ -2,10 +2,9 @@ name: Daily deals
 
 on:
   schedule:
-    # GitHub cron runs in UTC. 6am Eastern is 10:00 UTC in summer and 11:00 UTC in winter,
-    # so both are scheduled and the guard below lets only the right one through.
-    - cron: '0 10 * * *'
-    - cron: '0 11 * * *'
+    # The hunt runs every hour. Minute 17 keeps it off the top of the hour, when GitHub is busiest.
+    # The 6am Eastern run (worked out below, so daylight saving is handled) also sends the top 5.
+    - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
       deploy_only:
@@ -32,10 +31,11 @@ jobs:
     steps:
       - id: guard
         run: |
+          echo "go=true" >> "$GITHUB_OUTPUT"
           if [ "${{ github.event_name }}" != "schedule" ] || [ "$(TZ=America/New_York date +%H)" = "06" ]; then
-            echo "go=true" >> "$GITHUB_OUTPUT"
+            echo "flags=--morning" >> "$GITHUB_OUTPUT"
           else
-            echo "go=false" >> "$GITHUB_OUTPUT"
+            echo "flags=--no-digest" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/checkout@v4
         if: steps.guard.outputs.go == 'true'
@@ -50,14 +50,14 @@ jobs:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           DIGEST_TO: ${{ secrets.DIGEST_TO }}
           DIGEST_FROM: ${{ secrets.DIGEST_FROM }}
-        run: node scripts/update.mjs
+        run: node scripts/update.mjs ${{ steps.guard.outputs.flags }}
       - name: Commit deals.json and the iterations log
         if: steps.guard.outputs.go == 'true' && github.event_name != 'push' && inputs.deploy_only != true
         run: |
           git config user.name "wanderwise-bot"
           git config user.email "actions@users.noreply.github.com"
           git add deals.json history.json
-          git diff --cached --quiet || git commit -m "Daily deal update"
+          git diff --cached --quiet || git commit -m "Deal update"
           git push
 
   deploy:

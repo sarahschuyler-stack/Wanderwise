@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T00:18:03.543Z",
+  "updated_at": "2026-12-01T20:19:07.312Z",
   "rules": {
     "worth_a_look_miles_per_dollar": 15,
     "min_miles_per_dollar": 20,
@@ -11,7 +11,7 @@
       "id": "theflightdeal",
       "name": "The Flight Deal",
       "ok": true,
-      "note": "16 posts read, 1 passed"
+      "note": "16 posts read, 4 passed"
     },
     {
       "id": "fly4free",
@@ -21,6 +21,98 @@
     }
   ],
   "deals": [
+    {
+      "id": "theflightdeal:https://www.theflightdeal.com/2026/12/01/alaska-air-portland-miami-and-vice-versa-184-basic-economy-249-regular-economy-roundtrip-including-all-taxes/",
+      "tab": "flights",
+      "title": "MIA to Portland",
+      "airline": "Alaska Air",
+      "origin": "MIA",
+      "destination": "Portland",
+      "price_usd": 184,
+      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
+      "miles_total": 5394,
+      "miles_per_dollar": 29.3,
+      "tier": "steal",
+      "cents_per_mile": 3.41,
+      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
+      "book_url": "https://www.theflightdeal.com/2026/12/01/alaska-air-portland-miami-and-vice-versa-184-basic-economy-249-regular-economy-roundtrip-including-all-taxes/",
+      "search_url": "https://www.google.com/travel/flights?q=flights%20from%20MIA%20to%20Portland",
+      "status": "unverified_lead",
+      "verified_at": null,
+      "source": "The Flight Deal",
+      "first_seen": "2026-12-01T19:23:37.000Z",
+      "last_checked": "2026-12-01T20:19:09.567Z",
+      "expires": {
+        "date": "2026-12-04",
+        "reason": "Source gave no end date; fares like this usually last a few days."
+      },
+      "florida": {
+        "how": "Departs MIA. Drive (about 3.5 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
+        "total_trip_cost_usd": null,
+        "cost_note": "$184 fare plus getting to MIA (not priced)."
+      }
+    },
+    {
+      "id": "theflightdeal:https://www.theflightdeal.com/2026/12/01/alaska-air-san-francisco-orlando-florida-and-vice-versa-174-basic-economy-239-regular-economy-roundtrip-including-all-taxes/",
+      "tab": "flights",
+      "title": "MCO to San Francisco",
+      "airline": "Alaska Air",
+      "origin": "MCO",
+      "destination": "San Francisco",
+      "price_usd": 174,
+      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
+      "miles_total": 4883,
+      "miles_per_dollar": 28.1,
+      "tier": "steal",
+      "cents_per_mile": 3.56,
+      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
+      "book_url": "https://www.theflightdeal.com/2026/12/01/alaska-air-san-francisco-orlando-florida-and-vice-versa-174-basic-economy-239-regular-economy-roundtrip-including-all-taxes/",
+      "search_url": "https://www.google.com/travel/flights?q=flights%20from%20MCO%20to%20San%20Francisco",
+      "status": "unverified_lead",
+      "verified_at": null,
+      "source": "The Flight Deal",
+      "first_seen": "2026-12-01T19:53:01.000Z",
+      "last_checked": "2026-12-01T20:19:09.567Z",
+      "expires": {
+        "date": "2026-12-04",
+        "reason": "Source gave no end date; fares like this usually last a few days."
+      },
+      "florida": {
+        "how": "Departs MCO. No positioning needed.",
+        "total_trip_cost_usd": 174
+      }
+    },
+    {
+      "id": "theflightdeal:https://www.theflightdeal.com/2026/12/01/american-miami-las-vegas-nevada-and-vice-versa-217-basic-economy-347-regular-economy-roundtrip-including-all-taxes/",
+      "tab": "flights",
+      "title": "MIA to Las Vegas, Nevada",
+      "airline": "American",
+      "origin": "MIA",
+      "destination": "Las Vegas, Nevada",
+      "price_usd": 217,
+      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
+      "miles_total": 4343,
+      "miles_per_dollar": 20,
+      "tier": "steal",
+      "cents_per_mile": 5,
+      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
+      "book_url": "https://www.theflightdeal.com/2026/12/01/american-miami-las-vegas-nevada-and-vice-versa-217-basic-economy-347-regular-economy-roundtrip-including-all-taxes/",
+      "search_url": "https://www.google.com/travel/flights?q=flights%20from%20MIA%20to%20Las%20Vegas%2C%20Nevada",
+      "status": "unverified_lead",
+      "verified_at": null,
+      "source": "The Flight Deal",
+      "first_seen": "2026-12-01T18:08:35.000Z",
+      "last_checked": "2026-12-01T20:19:09.567Z",
+      "expires": {
+        "date": "2026-12-04",
+        "reason": "Source gave no end date; fares like this usually last a few days."
+      },
+      "florida": {
+        "how": "Departs MIA. Drive (about 3.5 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
+        "total_trip_cost_usd": null,
+        "cost_note": "$217 fare plus getting to MIA (not priced)."
+      }
+    },
     {
       "id": "theflightdeal:https://www.theflightdeal.com/2026/11/30/american-miami-venice-italy-527-basic-economy-767-regular-economy-roundtrip-including-all-taxes/",
       "tab": "flights",
@@ -41,7 +133,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-11-30T17:23:25.000Z",
-      "last_checked": "2026-12-01T00:18:05.681Z",
+      "last_checked": "2026-12-01T20:19:07.312Z",
       "expires": {
         "date": "2026-12-03",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -50,6 +142,37 @@
         "how": "Departs MIA. Drive (about 3.5 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
         "total_trip_cost_usd": null,
         "cost_note": "$527 fare plus getting to MIA (not priced)."
+      }
+    },
+    {
+      "id": "theflightdeal:https://www.theflightdeal.com/2026/12/01/american-phoenix-fort-lauderdale-and-vice-versa-237-basic-economy-357-regular-economy-roundtrip-including-all-taxes-2/",
+      "tab": "flights",
+      "title": "FLL to Phoenix",
+      "airline": "American",
+      "origin": "FLL",
+      "destination": "Phoenix",
+      "price_usd": 237,
+      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
+      "miles_total": 3938,
+      "miles_per_dollar": 16.6,
+      "tier": "look",
+      "cents_per_mile": 6.02,
+      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
+      "book_url": "https://www.theflightdeal.com/2026/12/01/american-phoenix-fort-lauderdale-and-vice-versa-237-basic-economy-357-regular-economy-roundtrip-including-all-taxes-2/",
+      "search_url": "https://www.google.com/travel/flights?q=flights%20from%20FLL%20to%20Phoenix",
+      "status": "unverified_lead",
+      "verified_at": null,
+      "source": "The Flight Deal",
+      "first_seen": "2026-12-01T19:18:55.000Z",
+      "last_checked": "2026-12-01T20:19:09.567Z",
+      "expires": {
+        "date": "2026-12-04",
+        "reason": "Source gave no end date; fares like this usually last a few days."
+      },
+      "florida": {
+        "how": "Departs FLL. Drive (about 3 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
+        "total_trip_cost_usd": null,
+        "cost_note": "$237 fare plus getting to FLL (not priced)."
       }
     }
   ]
