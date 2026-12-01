@@ -84,7 +84,32 @@
       <div id="saved" class="saved"></div>
     </section>
 
-    <p id="updated" class="updated"></p>
+    <section class="panel fresh" aria-label="Update the deals">
+      <div class="fresh-row">
+        <button type="button" class="btn primary" id="update-btn">↻ Update now</button>
+        <p class="fresh-when"><b id="updated">Loading…</b><span id="updated-ago" class="muted"></span></p>
+      </div>
+      <div id="update-progress" class="progress" hidden>
+        <div class="bar" role="progressbar" aria-label="Update progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="update-bar"></div></div>
+      </div>
+      <p id="update-msg" class="muted small" role="status"></p>
+      <details id="key-panel" class="key">
+        <summary>One-time setup for on-demand hunts</summary>
+        <p class="small">The hunt runs on GitHub, so the button needs a key to start one. Without it, the button still pulls in the latest hourly hunt.</p>
+        <ol class="small">
+          <li><a id="key-link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a fine-grained token on GitHub</a>.</li>
+          <li>Repository access: <b>Only select repositories</b>, then pick Wanderwise.</li>
+          <li>Repository permissions: <b>Actions: Read and write</b>. Nothing else.</li>
+          <li>Paste it here.</li>
+        </ol>
+        <form id="key-form" class="key-form" autocomplete="off">
+          <input id="key-input" type="password" placeholder="github_pat_…" aria-label="GitHub token" autocomplete="off">
+          <button type="submit" class="btn ghost">Save key</button>
+          <button type="button" class="btn ghost" id="key-clear" hidden>Forget key</button>
+        </form>
+        <p class="muted small">Kept in this browser only. It can start the hunt and nothing more. Each phone needs its own.</p>
+      </details>
+    </section>
     <section id="deals" aria-live="polite"></section>
 
     <section class="panel">

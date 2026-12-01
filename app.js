@@ -3,7 +3,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const safeUrl = u => (/^https:\/\//.test(u || '') ? esc(u) : '#');
 const money = n => (n == null ? 'n/a' : '$' + Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 }));
 const when = t => new Date(t).toLocaleString('en-US', { timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short' }) + ' ET';
-const load = f => fetch(f, { cache: 'no-store' }).then(r => r.json());
+const load = f => fetch(`${f}?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.json());
 const EMPTY = {
   flights: 'No flight cleared 20 miles per dollar today. The bar is high on purpose.',
   cruises: 'No cruise under $40 a day, all in, has been confirmed yet. Try the manual links below.',
@@ -107,8 +107,20 @@ function companion(d) {
   return `<dd>With the Companion Pass: two travelers for ${money(d.price_usd)} plus the companion's taxes and fees (shown at checkout).</dd>`;
 }
 
+const day = s => new Date(s + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
+// Says plainly where "Book it" lands, so nobody expects a pre-filled cart.
+function bookNote(d) {
+  const bk = d.booking;
+  if (d.tab !== 'flights' || !d.post_url) return '';
+  const where = bk && bk.dates
+    ? `Book it opens Google Flights for ${esc(d.origin)} to ${esc(bk.to)} on the post's sample dates, ${day(bk.dates.depart)} to ${day(bk.dates.return)}. Pick the fare and Google passes you to the airline's checkout.`
+    : `Book it opens Google Flights for this route. The dates are in the deal post; pick the fare and Google passes you to the airline's checkout.`;
+  return `<p class="book-note">${where}${bk && bk.promo_code ? ` Promo code needed at checkout: <code>${esc(bk.promo_code)}</code>` : ''}</p>`;
+}
+
 function card(d, i) {
   const verified = d.status === 'verified' && d.verified_at;
+  const bk = d.booking || {};
   const fl = d.florida || {};
   const issue = `https://github.com/${state.profile.repo}/issues/new?labels=booked&title=${encodeURIComponent('Booked: ' + d.title)}&body=${encodeURIComponent(`Trip: ${d.title}\nPrice: ${money(d.price_usd)} per person\nLink: ${d.book_url}\n\nSubmit this issue to add your gold star.`)}`;
   return `<article class="card" data-i="${i}">
@@ -130,10 +142,12 @@ function card(d, i) {
       </div>
     </dl>
     <div class="actions">
-      <a class="btn primary" href="${safeUrl(d.book_url)}" target="_blank" rel="noopener">${verified ? 'Book it' : 'See the deal'}</a>
-      ${d.search_url ? `<a class="btn ghost" href="${safeUrl(d.search_url)}" target="_blank" rel="noopener">Check live price</a>` : ''}
+      <a class="btn primary" href="${safeUrl(d.book_url)}" target="_blank" rel="noopener">Book it</a>
+      ${bk.airline_url ? `<a class="btn ghost" href="${safeUrl(bk.airline_url)}" target="_blank" rel="noopener">${esc(d.airline || 'Airline')} site</a>` : ''}
+      ${d.post_url ? `<a class="btn ghost" href="${safeUrl(d.post_url)}" target="_blank" rel="noopener">Deal post</a>` : ''}
       <a class="btn gold" href="${esc(issue)}" target="_blank" rel="noopener">★ We booked it!</a>
     </div>
+    ${bookNote(d)}
   </article>`;
 }
 
@@ -254,23 +268,164 @@ document.addEventListener('input', e => {
   cardEl.querySelector('.payrows').innerHTML = payRows(d, pts > 0 ? { program: 'Your award price', points: pts, taxes_usd: tax } : null);
 });
 
-Promise.all([load('deals.json'), load('stars.json'), load('profile.json'), load('sources.json'), load('history.json').catch(() => [])]).then(([deals, stars, profile, sources, history]) => {
-  state = { ...state, deals: deals.deals || [], profile, sources };
-  loadBook(profile);
-  fillForm();
-  renderMe();
-  const n = (stars.stars || []).length, goal = stars.goal || 500;
-  $('#star-count').textContent = n;
-  $('#star-goal').textContent = goal;
-  $('#star-bar').style.width = Math.min(100, (n / goal) * 100) + '%';
-  $('#updated').textContent = deals.updated_at ? `Last checked ${when(deals.updated_at)}` : '';
-  $('#health').innerHTML = (deals.source_status || []).map(s => `<li>${s.ok ? '✓' : '✗'} ${esc(s.name)}<small>${esc(s.note)}</small></li>`).join('');
-  $('#iterations').innerHTML = history.length ? history.slice(0, 30).map(h => `<li><strong>${esc(when(h.at))}</strong>
+// Everything on the page comes from these five files; loadAll() can be called again to refresh in place.
+function loadAll() {
+  return Promise.all([load('deals.json'), load('stars.json'), load('profile.json'), load('sources.json'), load('history.json').catch(() => [])]).then(([deals, stars, profile, sources, history]) => {
+    const first = !book.list.length;
+    state = { ...state, deals: deals.deals || [], profile, sources, updatedAt: deals.updated_at || null };
+    if (first) { loadBook(profile); fillForm(); }
+    renderMe();
+    const n = (stars.stars || []).length, goal = stars.goal || 500;
+    $('#star-count').textContent = n;
+    $('#star-goal').textContent = goal;
+    $('#star-bar').style.width = Math.min(100, (n / goal) * 100) + '%';
+    renderStamp();
+    $('#health').innerHTML = (deals.source_status || []).map(s => `<li>${s.ok ? '✓' : '✗'} ${esc(s.name)}<small>${esc(s.note)}</small></li>`).join('');
+    $('#iterations').innerHTML = history.length ? history.slice(0, 30).map(h => `<li><strong>${esc(when(h.at))}</strong>
       <div>${h.total} deal${h.total === 1 ? '' : 's'} on the board, ${h.top_tier} at 20+ mi/$. ${h.rejected} rejected.</div>
       ${h.added.length ? `<div class="in">+ ${h.added.map(esc).join('<br>+ ')}</div>` : ''}
       ${h.removed.length ? `<div class="out">− ${h.removed.map(esc).join('<br>− ')}</div>` : ''}
       ${!h.added.length && !h.removed.length ? '<div class="muted">No change.</div>' : ''}
       ${h.sources.some(s => s.startsWith('failed')) ? `<div class="out">${h.sources.filter(s => s.startsWith('failed')).map(esc).join('<br>')}</div>` : ''}</li>`).join('') : '<li class="muted">No runs logged yet. The first entry appears after the next hunt.</li>';
-  render();
-  renderLoyalty();
-}).catch(() => { $('#deals').innerHTML = '<div class="empty">Could not load the deal files. Try a refresh.</div>'; });
+    render();
+    renderLoyalty();
+    return deals;
+  });
+}
+
+// Timestamp: when the deals on screen were last hunted, and how long ago that was.
+const ago = t => {
+  const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 60000));
+  return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.floor(m / 60)} hr ${m % 60} min ago` : `${Math.floor(m / 1440)} days ago`;
+};
+function renderStamp() {
+  $('#updated').textContent = state.updatedAt ? `Last updated ${when(state.updatedAt)}` : 'No hunt on record yet';
+  $('#updated-ago').textContent = state.updatedAt ? `${ago(state.updatedAt)} · the robot also checks every hour` : '';
+}
+setInterval(renderStamp, 30000);
+
+// Update now: starts a fresh hunt on GitHub Actions, shows how long is left, then swaps in the results.
+// GitHub will only start a run for someone holding a key, so a token (Actions: read and write on this
+// one repo) is kept in this browser. Without one the button just reloads the latest hourly results.
+const TKEY = 'wanderwise.key';
+const WORKFLOW = 'daily.yml';
+const DEFAULT_SECONDS = 90;
+let token = '';
+try { token = localStorage.getItem(TKEY) || ''; } catch {}
+let busy = false;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const span = s => (s >= 60 ? `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')} sec` : `${s} sec`);
+const say = (text, bad) => { const el = $('#update-msg'); el.textContent = text; el.classList.toggle('bad', !!bad); };
+function renderKey() {
+  $('#key-clear').hidden = !token;
+  $('#key-input').placeholder = token ? 'Key saved. Paste a new one to replace it.' : 'github_pat_…';
+  $('#key-panel').querySelector('summary').textContent = token ? 'On-demand hunts are set up' : 'One-time setup for on-demand hunts';
+}
+async function gh(path, opts = {}) {
+  const res = await fetch(`https://api.github.com/repos/${state.profile.repo}${path}`, {
+    ...opts,
+    cache: 'no-store',
+    headers: { accept: 'application/vnd.github+json', authorization: `Bearer ${token}`, 'x-github-api-version': '2022-11-28' }
+  });
+  if (!res.ok) throw Object.assign(new Error(`GitHub said ${res.status}`), { status: res.status });
+  return res.status === 204 ? null : res.json();
+}
+function setBar(pct) {
+  $('#update-bar').style.width = pct + '%';
+  $('#update-bar').parentElement.setAttribute('aria-valuenow', Math.round(pct));
+}
+// How long recent hunts took, start to published, so the countdown is based on this repo's own history.
+async function usualSeconds() {
+  try {
+    const { workflow_runs: runs } = await gh(`/actions/workflows/${WORKFLOW}/runs?status=success&per_page=15`);
+    const secs = runs.filter(r => r.event !== 'push').map(r => (new Date(r.updated_at) - new Date(r.run_started_at)) / 1000).filter(s => s > 5 && s < 1800).slice(0, 7).sort((a, b) => a - b);
+    return secs.length ? Math.round(secs[Math.floor(secs.length / 2)]) + 10 : DEFAULT_SECONDS;
+  } catch { return DEFAULT_SECONDS; }
+}
+async function softRefresh() {
+  const before = state.updatedAt;
+  await loadAll();
+  return state.updatedAt !== before;
+}
+async function freshHunt() {
+  const before = state.updatedAt, started = Date.now();
+  let stage = 'Asking GitHub to start the hunt', total = DEFAULT_SECONDS, done = false;
+  const tick = setInterval(() => {
+    if (done) return;
+    const gone = Math.round((Date.now() - started) / 1000), left = total - gone;
+    setBar(Math.min(96, (gone / total) * 100));
+    say(left > 3 ? `${stage}. About ${span(left)} left.` : `${stage}. Nearly there, this one is running a little long (${span(gone)} so far).`);
+  }, 1000);
+  try {
+    total = await usualSeconds();
+    await gh(`/actions/workflows/${WORKFLOW}/dispatches`, { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { quiet: 'true' } }) });
+    stage = 'Waiting for the robot to wake up';
+    let run = null;
+    for (let i = 0; i < 30 && !run; i++) {
+      await sleep(3000);
+      const { workflow_runs: runs } = await gh(`/actions/workflows/${WORKFLOW}/runs?event=workflow_dispatch&per_page=5`);
+      run = runs.find(r => new Date(r.created_at) >= started - 15000) || null;
+    }
+    if (!run) throw new Error('The hunt never started');
+    while (run.status !== 'completed') {
+      if (Date.now() - started > 15 * 60000) throw new Error('The hunt is taking far too long');
+      await sleep(5000);
+      run = await gh(`/actions/runs/${run.id}`);
+      const { jobs } = await gh(`/actions/runs/${run.id}/jobs`).catch(() => ({ jobs: [] }));
+      const live = jobs.find(j => j.status === 'in_progress');
+      stage = run.status === 'queued' && !live ? 'In line behind another hunt' : live && live.name === 'deploy' ? 'Publishing the fresh page' : 'Reading the deal feeds and re-checking fares';
+    }
+    if (run.conclusion !== 'success') throw Object.assign(new Error(`The hunt ended as "${run.conclusion}"`), { url: run.html_url });
+    stage = 'Fetching the fresh results';
+    for (let i = 0; i < 20; i++) { // the published page can lag the run by a few seconds
+      await loadAll();
+      if (state.updatedAt !== before) break;
+      await sleep(3000);
+    }
+    done = true; setBar(100);
+    say(state.updatedAt !== before ? `Fresh as of ${when(state.updatedAt)}. That took ${span(Math.round((Date.now() - started) / 1000))}.` : 'The hunt finished, but the page has not caught up yet. Tap again in a minute.', state.updatedAt === before);
+  } catch (e) {
+    done = true;
+    if (e.status === 401 || e.status === 403 || e.status === 404) { say('GitHub turned the key away. Check it covers this repo with Actions: Read and write, then save it again.', true); $('#key-panel').open = true; }
+    else if (e.status === 422) say('GitHub would not start the hunt. The newest workflow may not be on the main branch yet.', true);
+    else say(`${e.message}. Still showing the last good results from ${when(before)}.`, true);
+  } finally { clearInterval(tick); }
+}
+$('#update-btn').addEventListener('click', async () => {
+  if (busy) return;
+  busy = true;
+  const btn = $('#update-btn');
+  btn.disabled = true; btn.textContent = '↻ Updating…';
+  $('#update-progress').hidden = false; setBar(4);
+  try {
+    if (token) await freshHunt();
+    else {
+      say('Checking for the latest hourly hunt…');
+      const changed = await softRefresh();
+      setBar(100);
+      say(changed ? `Pulled in a newer hunt, from ${when(state.updatedAt)}.` : `Already showing the newest hourly hunt, from ${when(state.updatedAt)}. To run a fresh one right now, do the one-time setup below.`);
+      if (!changed) $('#key-panel').open = true;
+    }
+  } catch { say('Could not reach the deal files. Check your connection and try again.', true); }
+  await sleep(900);
+  $('#update-progress').hidden = true; setBar(0);
+  btn.disabled = false; btn.textContent = '↻ Update now';
+  busy = false;
+});
+$('#key-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = $('#key-input').value.trim();
+  if (!v) return;
+  token = v; $('#key-input').value = '';
+  try { localStorage.setItem(TKEY, token); } catch {}
+  renderKey(); $('#key-panel').open = false;
+  say('Key saved. Tap Update now to run a fresh hunt.');
+});
+$('#key-clear').addEventListener('click', () => {
+  token = '';
+  try { localStorage.removeItem(TKEY); } catch {}
+  renderKey(); say('Key forgotten on this device.');
+});
+renderKey();
+
+loadAll().catch(() => { $('#deals').innerHTML = '<div class="empty">Could not load the deal files. Try a refresh.</div>'; $('#updated').textContent = 'Could not load'; });
