@@ -25,6 +25,7 @@
     <button role="tab" data-tab="cruises" aria-selected="false">Cruises <span class="n"></span></button>
     <button role="tab" data-tab="allinclusive" aria-selected="false">All-Inclusives <span class="n"></span></button>
     <button role="tab" data-tab="other" aria-selected="false">Other <span class="n"></span></button>
+    <button role="tab" data-tab="trips" aria-selected="false">My trips <span class="n"></span></button>
   </nav>
 
   <main>
@@ -87,7 +88,17 @@
     <p id="updated" class="updated"></p>
     <section id="deals" aria-live="polite"></section>
 
-    <section class="panel">
+    <section id="trips" hidden>
+      <div class="panel">
+        <h2>My trips</h2>
+        <p class="muted">Found a great flight but still need a bed? Save the trip, say what you are still looking for, and the whole-trip total keeps itself current as you fill in the rest.</p>
+        <button type="button" class="btn primary" id="trip-new">+ Start a trip</button>
+        <p class="muted small">Saved in this browser only. Use "Copy summary" to send a trip to another phone or person.</p>
+      </div>
+      <div id="trip-list"></div>
+    </section>
+
+    <section class="panel" id="manual-panel">
       <h2>Check by hand</h2>
       <p class="muted">These sites block robots or have no public feed. One tap each.</p>
       <ul id="manual" class="links"></ul>
@@ -114,6 +125,7 @@
     <p>Prices marked "Unverified lead" came from a deal post, not the booking page. Confirm before you celebrate.</p>
   </footer>
 
+  <script src="trips.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

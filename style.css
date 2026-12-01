@@ -105,3 +105,31 @@ footer { max-width: 760px; margin: 0 auto; padding: 0 1rem 2rem; color: var(--mu
 .thread { list-style: none; margin: 0; padding: 0 0 0 .9rem; border-left: 2px solid var(--line); display: grid; gap: .9rem; font-size: .92rem; }
 .thread .in { color: var(--ok); }
 .thread .out { color: var(--warn); }
+
+/* My trips */
+[hidden] { display: none !important; }
+.trip summary { cursor: pointer; font-weight: 700; }
+.trip summary .muted { display: block; font-weight: 400; font-size: .85rem; }
+.trip h3 { margin: 1.3rem 0 .2rem; padding-top: .9rem; border-top: 1px solid var(--line); }
+.trip h4 { margin: .9rem 0 .4rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.trip-form, .item { display: grid; gap: .6rem; }
+.trip-form { grid-template-columns: 1fr 1fr; margin: .9rem 0; }
+.item { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: .7rem; margin-bottom: .6rem; border: 1px dashed var(--line); border-radius: 10px; background: var(--bg); }
+.item.found { border-style: solid; border-color: var(--ok); }
+.trip .wide, .item label:has(select) { grid-column: 1 / -1; }
+.trip h3 + .kind > .item:first-child { margin-top: .6rem; }
+.trip label { display: grid; gap: .2rem; font-size: .8rem; color: var(--muted); }
+.trip input, .trip select, .trip textarea { font: inherit; font-size: 16px; width: 100%; min-height: 44px; padding: .4rem .55rem; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.trip-sum { display: grid; gap: .4rem; }
+.trip-total b { font-size: 1.7rem; font-variant-numeric: tabular-nums; }
+.trip-total span { margin-left: .4rem; color: var(--muted); font-size: .9rem; }
+.trip table.pay td:nth-child(2) { color: var(--warn); font-size: .85rem; }
+.item-foot { display: flex; flex-wrap: wrap; gap: .4rem 1rem; justify-content: space-between; align-items: center; font-size: .9rem; }
+.item-btns { display: inline-flex; flex-wrap: wrap; gap: .9rem; align-items: center; }
+.trip label.check { display: inline-flex; align-items: center; gap: .35rem; font-size: .9rem; color: var(--ink); }
+.trip label.check input { width: auto; min-height: 0; }
+.link-btn { font: inherit; font-size: .88rem; min-height: 40px; padding: 0; border: 0; background: none; color: var(--muted); text-decoration: underline; cursor: pointer; }
+.kind-foot, .sec-links { display: flex; flex-wrap: wrap; gap: .4rem .9rem; align-items: center; }
+.sec-links { font-size: .9rem; }
+.btn.slim { min-height: 40px; padding: .3rem .7rem; font-size: .9rem; }
+.btn.danger { color: var(--warn); border-color: var(--warn); }
