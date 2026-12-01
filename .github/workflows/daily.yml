@@ -51,12 +51,12 @@ jobs:
           DIGEST_TO: ${{ secrets.DIGEST_TO }}
           DIGEST_FROM: ${{ secrets.DIGEST_FROM }}
         run: node scripts/update.mjs
-      - name: Commit deals.json
+      - name: Commit deals.json and the iterations log
         if: steps.guard.outputs.go == 'true' && github.event_name != 'push' && inputs.deploy_only != true
         run: |
           git config user.name "wanderwise-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add deals.json
+          git add deals.json history.json
           git diff --cached --quiet || git commit -m "Daily deal update"
           git push
 
@@ -74,7 +74,7 @@ jobs:
       - name: Collect site files
         run: |
           mkdir _site
-          cp index.html style.css app.js deals.json stars.json profile.json sources.json _site/
+          cp index.html style.css app.js deals.json stars.json profile.json sources.json history.json _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

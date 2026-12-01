@@ -187,6 +187,22 @@ async function main() {
   const out = { updated_at: iso(now), rules: { worth_a_look_miles_per_dollar: LOOK_MILES_PER_DOLLAR, min_miles_per_dollar: MIN_MILES_PER_DOLLAR, unicorn_miles_per_dollar: UNICORN_MILES_PER_DOLLAR, max_cruise_per_person_per_day_usd: MAX_CRUISE_PER_DAY }, source_status: log.sourceStatus, deals };
   await writeFile(new URL('deals.json', ROOT), JSON.stringify(out, null, 2) + '\n');
 
+  // Iterations thread: one entry per run, newest first, so the page can show what changed.
+  const before = new Map((previous.deals || []).map(d => [d.id, d.title]));
+  const after = new Map(deals.map(d => [d.id, d.title]));
+  const history = await readJson('history.json').catch(() => []);
+  history.unshift({
+    at: iso(now),
+    total: deals.length,
+    top_tier: deals.filter(d => d.tier !== 'look').length,
+    added: [...after].filter(([id]) => !before.has(id)).map(([, t]) => t),
+    removed: [...before].filter(([id]) => !after.has(id)).map(([, t]) => t),
+    sources: log.sourceStatus.map(s => `${s.ok ? 'ok' : 'failed'}: ${s.name} (${s.note})`),
+    rejected: log.rejected.length,
+    no_coordinates: log.skipped.length
+  });
+  await writeFile(new URL('history.json', ROOT), JSON.stringify(history.slice(0, 90), null, 2) + '\n');
+
   console.log(`Wrote ${deals.length} deals.`);
   log.sourceStatus.forEach(s => console.log(`  ${s.ok ? 'ok  ' : 'FAIL'} ${s.name}: ${s.note}`));
   if (log.skipped.length) console.log(`Skipped (add city to scripts/places.mjs):\n  ${log.skipped.join('\n  ')}`);

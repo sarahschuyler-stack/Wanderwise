@@ -7,6 +7,7 @@ Near-free travel deals from Florida. Goal: 500 gold stars, one per trip actually
 - `index.html`, `style.css`, `app.js`: the static page (Flights, Cruises, All-Inclusives, Other).
 - `deals.json`: written by the daily job. `stars.json`: one entry per booked trip.
 - `profile.json`: your loyalty status, companion pass, traveler count. Edit by hand.
+- `history.json`: the Iterations thread, one entry per run of the hunt (last 90).
 - `sources.json`: feeds the job reads, plus the "check by hand" links.
 - `scripts/update.mjs`: reads feeds, applies the rules, re-checks old deals, sends the top 5.
 

@@ -61,6 +61,22 @@
       <p class="muted small">Saved in this browser only, so it stays private and each phone keeps its own. Change it any time and every card re-does its math.</p>
     </details>
 
+    <section class="panel search" aria-label="Search">
+      <form id="search-form" class="search-form" autocomplete="off">
+        <label>Where to <input id="q" name="q" type="search" placeholder="Japan, Rome, Hawaii…"></label>
+        <label>Max price pp <input id="max" name="max" type="number" inputmode="numeric" min="0" placeholder="any"></label>
+        <label>Flight tier
+          <select id="tier" name="tier">
+            <option value="">All</option>
+            <option value="20">Steals, 20+ mi/$</option>
+            <option value="30">Unicorns, 30+ mi/$</option>
+          </select>
+        </label>
+        <button type="submit" class="btn ghost" id="save-search">Save this search</button>
+      </form>
+      <div id="saved" class="saved"></div>
+    </section>
+
     <p id="updated" class="updated"></p>
     <section id="deals" aria-live="polite"></section>
 
@@ -73,6 +89,12 @@
     <section class="panel">
       <h2>Loyalty</h2>
       <div id="loyalty"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Iterations</h2>
+      <p class="muted small">Every run of the deal hunt, newest first: what came in, what dropped out.</p>
+      <ol id="iterations" class="thread"></ol>
     </section>
 
     <section class="panel">

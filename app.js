@@ -122,8 +122,29 @@ function card(d, i) {
   </article>`;
 }
 
+// Saved searches: per browser, like profiles.
+const SKEY = 'wanderwise.searches';
+let searches = [];
+try { searches = JSON.parse(localStorage.getItem(SKEY)) || []; } catch {}
+const saveSearches = () => { try { localStorage.setItem(SKEY, JSON.stringify(searches)); } catch {} };
+let filter = { q: '', max: '', tier: '' };
+const matches = (d, f) => {
+  const text = [d.title, d.destination, d.airline, d.operator].join(' ').toLowerCase();
+  if (f.q && !f.q.toLowerCase().split(/\s+/).every(w => text.includes(w))) return false;
+  if (f.max && d.price_usd > +f.max) return false;
+  if (f.tier && d.tab === 'flights' && d.miles_per_dollar < +f.tier) return false;
+  return true;
+};
+const fromAirports = d => d.tab !== 'flights' || !d.origin || (me().airports || []).includes(d.origin);
+const searchName = f => [f.q || 'Anywhere', f.max ? `under $${f.max}` : '', f.tier ? `${f.tier}+ mi/$` : ''].filter(Boolean).join(', ');
+function renderSaved() {
+  $('#saved').innerHTML = searches.length
+    ? searches.map((s, i) => { const n = state.deals.filter(d => fromAirports(d) && matches(d, s)).length; return `<span class="chip"><button type="button" data-run="${i}">${esc(searchName(s))} <b>${n}</b></button><button type="button" data-del="${i}" aria-label="Delete saved search ${esc(searchName(s))}">×</button></span>`; }).join('')
+    : '<span class="muted small">No saved searches yet. Set a filter, then save it. Each one shows how many deals match today.</span>';
+}
+
 const isLook = d => d.tab === 'flights' && d.miles_per_dollar < 20;
-const visible = () => state.deals.filter(d => d.tab === state.tab && (d.tab !== 'flights' || !d.origin || (me().airports || []).includes(d.origin))).sort((a, b) => isLook(a) - isLook(b));
+const visible = () => state.deals.filter(d => d.tab === state.tab && fromAirports(d) && matches(d, filter)).sort((a, b) => isLook(a) - isLook(b));
 
 function renderMe() {
   const p = me();
@@ -146,7 +167,8 @@ function refresh() { saveBook(); renderMe(); render(); renderLoyalty(); }
 
 function render() {
   const list = visible();
-  const hidden = state.deals.filter(d => d.tab === state.tab).length - list.length;
+  const hidden = state.deals.filter(d => d.tab === state.tab && matches(d, filter)).length - list.length;
+  renderSaved();
   $('#deals').innerHTML = (list.some(d => !isLook(d)) ? '' : `<div class="empty">${EMPTY[state.tab]}</div>`) +
     list.map((d, i) => (isLook(d) && (i === 0 || !isLook(list[i - 1])) ? '<h2 class="divider">Worth a look <small>15 to 20 miles per $1. Good, not gasp-worthy. Never in the top 5.</small></h2>' : '') + card(d, i)).join('') +
     (hidden ? `<p class="hidden-note">${hidden} more deal${hidden > 1 ? 's' : ''} hidden: not from ${esc(me().name)}'s airports. Tick more airports in the profile to see them.</p>` : '');
@@ -174,6 +196,18 @@ function renderLoyalty() {
     `<div class="loy"><strong>Status matches to check</strong><ul class="links">${(p.status_match_links || []).map(s => `<li><a href="${safeUrl(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul><div class="muted">Open offers are not auto-checked. Confirm on the program's own page.</div></div>`;
 }
 
+$('#search-form').addEventListener('input', () => { filter = { q: $('#q').value.trim(), max: $('#max').value, tier: $('#tier').value }; render(); });
+$('#search-form').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!filter.q && !filter.max && !filter.tier) return;
+  if (!searches.some(s => searchName(s) === searchName(filter))) searches.push({ ...filter });
+  saveSearches(); renderSaved();
+});
+$('#saved').addEventListener('click', e => {
+  const run = e.target.closest('[data-run]'), del = e.target.closest('[data-del]');
+  if (del) { searches.splice(+del.dataset.del, 1); saveSearches(); renderSaved(); }
+  if (run) { filter = { ...searches[+run.dataset.run] }; $('#q').value = filter.q; $('#max').value = filter.max; $('#tier').value = filter.tier; render(); }
+});
 document.addEventListener('click', e => {
   const b = e.target.closest('.tabs button');
   if (b) { state.tab = b.dataset.tab; render(); }
@@ -195,7 +229,7 @@ document.addEventListener('input', e => {
   cardEl.querySelector('.payrows').innerHTML = payRows(d, pts > 0 ? { program: 'Your award price', points: pts, taxes_usd: tax } : null);
 });
 
-Promise.all([load('deals.json'), load('stars.json'), load('profile.json'), load('sources.json')]).then(([deals, stars, profile, sources]) => {
+Promise.all([load('deals.json'), load('stars.json'), load('profile.json'), load('sources.json'), load('history.json').catch(() => [])]).then(([deals, stars, profile, sources, history]) => {
   state = { ...state, deals: deals.deals || [], profile, sources };
   loadBook(profile);
   fillForm();
@@ -206,6 +240,12 @@ Promise.all([load('deals.json'), load('stars.json'), load('profile.json'), load(
   $('#star-bar').style.width = Math.min(100, (n / goal) * 100) + '%';
   $('#updated').textContent = deals.updated_at ? `Last checked ${when(deals.updated_at)}` : '';
   $('#health').innerHTML = (deals.source_status || []).map(s => `<li>${s.ok ? '✓' : '✗'} ${esc(s.name)}<small>${esc(s.note)}</small></li>`).join('');
+  $('#iterations').innerHTML = history.length ? history.slice(0, 30).map(h => `<li><strong>${esc(when(h.at))}</strong>
+      <div>${h.total} deal${h.total === 1 ? '' : 's'} on the board, ${h.top_tier} at 20+ mi/$. ${h.rejected} rejected.</div>
+      ${h.added.length ? `<div class="in">+ ${h.added.map(esc).join('<br>+ ')}</div>` : ''}
+      ${h.removed.length ? `<div class="out">− ${h.removed.map(esc).join('<br>− ')}</div>` : ''}
+      ${!h.added.length && !h.removed.length ? '<div class="muted">No change.</div>' : ''}
+      ${h.sources.some(s => s.startsWith('failed')) ? `<div class="out">${h.sources.filter(s => s.startsWith('failed')).map(esc).join('<br>')}</div>` : ''}</li>`).join('') : '<li class="muted">No runs logged yet. The first entry appears after the next hunt.</li>';
   render();
   renderLoyalty();
 }).catch(() => { $('#deals').innerHTML = '<div class="empty">Could not load the deal files. Try a refresh.</div>'; });
