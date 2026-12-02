@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T23:12:50.938Z",
+  "updated_at": "2026-12-02T12:30:54.346Z",
   "rules": {
     "worth_a_look_miles_per_dollar": 15,
     "min_miles_per_dollar": 20,
@@ -41,7 +41,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-01T19:23:37.000Z",
-      "last_checked": "2026-12-01T23:12:53.053Z",
+      "last_checked": "2026-12-02T12:30:55.905Z",
       "expires": {
         "date": "2026-12-04",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -72,7 +72,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-01T19:53:01.000Z",
-      "last_checked": "2026-12-01T23:12:53.053Z",
+      "last_checked": "2026-12-02T12:30:55.905Z",
       "expires": {
         "date": "2026-12-04",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -102,7 +102,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-01T18:08:35.000Z",
-      "last_checked": "2026-12-01T23:12:53.053Z",
+      "last_checked": "2026-12-02T12:30:55.905Z",
       "expires": {
         "date": "2026-12-04",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -133,7 +133,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-11-30T17:23:25.000Z",
-      "last_checked": "2026-12-01T23:12:50.938Z",
+      "last_checked": "2026-12-02T12:30:54.346Z",
       "expires": {
         "date": "2026-12-03",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -164,7 +164,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-01T19:18:55.000Z",
-      "last_checked": "2026-12-01T23:12:53.053Z",
+      "last_checked": "2026-12-02T12:30:55.905Z",
       "expires": {
         "date": "2026-12-04",
         "reason": "Source gave no end date; fares like this usually last a few days."
