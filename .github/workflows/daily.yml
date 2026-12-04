@@ -4,7 +4,7 @@ on:
   schedule:
     # The hunt runs every hour. Minute 47 keeps it off the top of the hour, when GitHub is busiest.
     # The 6am Eastern run (worked out below, so daylight saving is handled) also sends the top 5.
-    - cron: '47 * * * *'
+    - cron: '23 * * * *'
   workflow_dispatch:
     inputs:
       deploy_only:
