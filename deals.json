@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T10:26:36.079Z",
+  "updated_at": "2026-12-04T19:28:11.468Z",
   "rules": {
     "worth_a_look_miles_per_dollar": 15,
     "min_miles_per_dollar": 20,
@@ -41,7 +41,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-01T19:23:37.000Z",
-      "last_checked": "2026-12-04T10:26:36.079Z",
+      "last_checked": "2026-12-04T19:28:11.468Z",
       "expires": {
         "date": "2026-12-04",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -72,7 +72,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-01T19:53:01.000Z",
-      "last_checked": "2026-12-04T10:26:36.079Z",
+      "last_checked": "2026-12-04T19:28:11.468Z",
       "expires": {
         "date": "2026-12-04",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -102,7 +102,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-01T18:08:35.000Z",
-      "last_checked": "2026-12-04T10:26:36.079Z",
+      "last_checked": "2026-12-04T19:28:11.468Z",
       "expires": {
         "date": "2026-12-04",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -111,6 +111,37 @@
         "how": "Departs MIA. Drive (about 3.5 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
         "total_trip_cost_usd": null,
         "cost_note": "$217 fare plus getting to MIA (not priced)."
+      }
+    },
+    {
+      "id": "theflightdeal:https://www.theflightdeal.com/2026/12/04/delta-miami-new-delhi-india-841-basic-economy-991-regular-economy-roundtrip-including-all-taxes/",
+      "tab": "flights",
+      "title": "MIA to New Delhi, India",
+      "airline": "Delta",
+      "origin": "MIA",
+      "destination": "New Delhi, India",
+      "price_usd": 841,
+      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
+      "miles_total": 16785,
+      "miles_per_dollar": 20,
+      "tier": "look",
+      "cents_per_mile": 5.01,
+      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
+      "book_url": "https://www.theflightdeal.com/2026/12/04/delta-miami-new-delhi-india-841-basic-economy-991-regular-economy-roundtrip-including-all-taxes/",
+      "search_url": "https://www.google.com/travel/flights?q=flights%20from%20MIA%20to%20New%20Delhi%2C%20India",
+      "status": "unverified_lead",
+      "verified_at": null,
+      "source": "The Flight Deal",
+      "first_seen": "2026-12-04T17:23:10.000Z",
+      "last_checked": "2026-12-04T19:28:13.091Z",
+      "expires": {
+        "date": "2026-12-07",
+        "reason": "Source gave no end date; fares like this usually last a few days."
+      },
+      "florida": {
+        "how": "Departs MIA. Drive (about 3.5 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
+        "total_trip_cost_usd": null,
+        "cost_note": "$841 fare plus getting to MIA (not priced)."
       }
     },
     {
@@ -133,7 +164,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-03T17:23:58.000Z",
-      "last_checked": "2026-12-04T10:26:37.632Z",
+      "last_checked": "2026-12-04T19:28:11.468Z",
       "expires": {
         "date": "2026-12-06",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -164,7 +195,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-01T19:18:55.000Z",
-      "last_checked": "2026-12-04T10:26:36.079Z",
+      "last_checked": "2026-12-04T19:28:11.468Z",
       "expires": {
         "date": "2026-12-04",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -195,7 +226,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-02T17:23:14.000Z",
-      "last_checked": "2026-12-04T10:26:36.079Z",
+      "last_checked": "2026-12-04T19:28:11.468Z",
       "expires": {
         "date": "2026-12-05",
         "reason": "Source gave no end date; fares like this usually last a few days."
