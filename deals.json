@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T17:21:27.205Z",
+  "updated_at": "2026-12-05T23:23:51.757Z",
   "rules": {
     "worth_a_look_miles_per_dollar": 15,
     "min_miles_per_dollar": 20,
@@ -11,7 +11,7 @@
       "id": "theflightdeal",
       "name": "The Flight Deal",
       "ok": true,
-      "note": "16 posts read, 1 passed"
+      "note": "16 posts read, 2 passed"
     },
     {
       "id": "fly4free",
@@ -21,6 +21,67 @@
     }
   ],
   "deals": [
+    {
+      "id": "theflightdeal:https://www.theflightdeal.com/2026/12/05/american-portland-orlando-florida-and-vice-versa-196-basic-economy-326-regular-economy-roundtrip-including-all-taxes/",
+      "tab": "flights",
+      "title": "MCO to Portland",
+      "airline": "American",
+      "origin": "MCO",
+      "destination": "Portland",
+      "price_usd": 196,
+      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
+      "miles_total": 5062,
+      "miles_per_dollar": 25.8,
+      "tier": "steal",
+      "cents_per_mile": 3.87,
+      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
+      "book_url": "https://www.theflightdeal.com/2026/12/05/american-portland-orlando-florida-and-vice-versa-196-basic-economy-326-regular-economy-roundtrip-including-all-taxes/",
+      "search_url": "https://www.google.com/travel/flights?q=flights%20from%20MCO%20to%20Portland",
+      "status": "unverified_lead",
+      "verified_at": null,
+      "source": "The Flight Deal",
+      "first_seen": "2026-12-05T19:23:13.000Z",
+      "last_checked": "2026-12-05T23:23:53.357Z",
+      "expires": {
+        "date": "2026-12-08",
+        "reason": "Source gave no end date; fares like this usually last a few days."
+      },
+      "florida": {
+        "how": "Departs MCO. No positioning needed.",
+        "total_trip_cost_usd": 196
+      }
+    },
+    {
+      "id": "theflightdeal:https://www.theflightdeal.com/2026/12/05/delta-miami-mumbai-india-864-basic-economy-1014-regular-economy-roundtrip-including-all-taxes/",
+      "tab": "flights",
+      "title": "MIA to Mumbai, India",
+      "airline": "Delta",
+      "origin": "MIA",
+      "destination": "Mumbai, India",
+      "price_usd": 864,
+      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
+      "miles_total": 17700,
+      "miles_per_dollar": 20.5,
+      "tier": "steal",
+      "cents_per_mile": 4.88,
+      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
+      "book_url": "https://www.theflightdeal.com/2026/12/05/delta-miami-mumbai-india-864-basic-economy-1014-regular-economy-roundtrip-including-all-taxes/",
+      "search_url": "https://www.google.com/travel/flights?q=flights%20from%20MIA%20to%20Mumbai%2C%20India",
+      "status": "unverified_lead",
+      "verified_at": null,
+      "source": "The Flight Deal",
+      "first_seen": "2026-12-05T17:23:16.000Z",
+      "last_checked": "2026-12-05T23:23:53.357Z",
+      "expires": {
+        "date": "2026-12-08",
+        "reason": "Source gave no end date; fares like this usually last a few days."
+      },
+      "florida": {
+        "how": "Departs MIA. Drive (about 3.5 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
+        "total_trip_cost_usd": null,
+        "cost_note": "$864 fare plus getting to MIA (not priced)."
+      }
+    },
     {
       "id": "theflightdeal:https://www.theflightdeal.com/2026/12/04/delta-miami-new-delhi-india-841-basic-economy-991-regular-economy-roundtrip-including-all-taxes/",
       "tab": "flights",
@@ -41,7 +102,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-04T17:23:10.000Z",
-      "last_checked": "2026-12-05T17:21:28.865Z",
+      "last_checked": "2026-12-05T23:23:51.757Z",
       "expires": {
         "date": "2026-12-07",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -72,7 +133,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-03T17:23:58.000Z",
-      "last_checked": "2026-12-05T17:21:27.205Z",
+      "last_checked": "2026-12-05T23:23:51.757Z",
       "expires": {
         "date": "2026-12-06",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -103,7 +164,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-02T17:23:14.000Z",
-      "last_checked": "2026-12-05T17:21:27.205Z",
+      "last_checked": "2026-12-05T23:23:51.757Z",
       "expires": {
         "date": "2026-12-05",
         "reason": "Source gave no end date; fares like this usually last a few days."

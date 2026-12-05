@@ -1,5 +1,21 @@
 [
   {
+    "at": "2026-12-05T23:23:51.757Z",
+    "total": 5,
+    "top_tier": 2,
+    "added": [
+      "MCO to Portland",
+      "MIA to Mumbai, India"
+    ],
+    "removed": [],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 2 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 1
+  },
+  {
     "at": "2026-12-05T08:09:41.337Z",
     "total": 3,
     "top_tier": 0,
