@@ -6,7 +6,7 @@ const when = t => new Date(t).toLocaleString('en-US', { timeZone: 'America/New_Y
 const load = f => fetch(f, { cache: 'no-store' }).then(r => r.json());
 const EMPTY = {
   flights: 'No flight cleared 20 miles per dollar today. The bar is high on purpose.',
-  cruises: 'No cruise under $40 a day, all in, has been confirmed yet. Try the manual links below.',
+  cruises: 'No cruise under $45 a day, all in, has been confirmed yet. Try the manual links below.',
   allinclusive: 'No all-inclusive steals confirmed yet. Try the manual links below.',
   other: 'No status matches, transfer bonuses or oddities logged yet.'
 };
@@ -17,7 +17,7 @@ const KEY = 'wanderwise.profiles';
 const ALL_AIRPORTS = ['MCO', 'TPA', 'SFB', 'PIE', 'MIA', 'FLL'];
 let book = { active: 0, list: [] };
 const me = () => book.list[book.active] || book.list[0];
-const blank = name => ({ name, travelers: 2, chase_points: '', chase_cpp: '1.25', southwest_points: '', hyatt_points: '', companion_active: '', companion_expires: '', cruise_status: '', car_cost_home: '90', car_cost_south: '160', airports: ['MCO', 'TPA'] });
+const blank = name => ({ name, travelers: 2, chase_points: '', chase_cpp: '1.25', southwest_points: '', hyatt_points: '', companion_active: '', companion_expires: '', hero: '', cruise_status: '', car_cost_home: '90', car_cost_south: '160', airports: ['MCO', 'TPA'] });
 function loadBook(profile) {
   try { const saved = JSON.parse(localStorage.getItem(KEY)); if (saved && saved.list && saved.list.length) book = saved; } catch {}
   if (!book.list.length) {
@@ -33,6 +33,7 @@ function loadBook(profile) {
     p.car_cost_home = '90'; p.car_cost_south = '160'; delete p.south_fl_cost;
     if (p.name === 'Me' && +p.travelers === 1) p.travelers = 2;
   });
+  book.list.forEach(p => { if (p.hero === undefined) p.hero = ''; }); // profiles saved before the Heroes field
 }
 const saveBook = () => { try { localStorage.setItem(KEY, JSON.stringify(book)); } catch {} };
 const passLive = p => p.companion_active === 'yes' && (!p.companion_expires || new Date(p.companion_expires + 'T23:59:59') >= new Date());
@@ -53,6 +54,9 @@ function doorToDoor(d) {
 function fitLine(d) {
   const p = me(), t = party(d), cpp = +p.chase_cpp, have = +p.chase_points || 0;
   const parts = [];
+  if (d.heroes_fare) parts.push(p.hero === 'yes'
+    ? `<b>Heroes fare:</b> ${esc(p.name)} is marked as a GOVX hero, so this one is yours. Book online after verifying with GOVX.`
+    : `<b>Heroes fare:</b> only for verified GOVX members (military, veterans, first responders, teachers, medical, government). If that is you, say so in the profile panel.`);
   if (d.tab === 'flights' && getThere(d) != null) {
     const all = d.price_usd + getThere(d), mpd = (d.miles_total / all).toFixed(1);
     const lead = worthTheTrek(d) && !ticked(d) ? '<b>Too good to pass up:</b> still' : mpd >= 20 ? 'Door to door: still' : 'Door to door:';
@@ -70,7 +74,7 @@ function fitLine(d) {
 
 function metric(d) {
   if (d.tab === 'flights') return `${d.miles_per_dollar >= 30 ? '<span class="metric unicorn">🦄 Unicorn: 30+ miles per $1</span>' : d.miles_per_dollar < 20 ? '<span class="metric look">👀 Worth a look: 15 to 20 miles per $1</span>' : ''}<span class="metric">${d.miles_per_dollar} miles per $1</span><span class="metric">${d.cents_per_mile}¢ per mile</span>`;
-  if (d.tab === 'cruises' && d.cruise) return `<span class="metric">${money(d.per_day_usd)} per person per day</span>`;
+  if (d.tab === 'cruises' && d.cruise) return `${d.heroes_fare ? '<span class="metric unicorn">🎖️ Heroes Sail Free: $0 fare</span>' : ''}<span class="metric">${money(d.per_day_usd)} per person per day</span>`;
   if (d.per_night_usd) return `<span class="metric">${money(d.per_night_usd)} per person per night</span>`;
   return '';
 }
@@ -179,6 +183,7 @@ function renderMe() {
   if (+p.southwest_points) bits.push(`${(+p.southwest_points).toLocaleString()} Southwest`);
   if (+p.hyatt_points) bits.push(`${(+p.hyatt_points).toLocaleString()} Hyatt`);
   if (passLive(p)) bits.push('Companion Pass');
+  if (p.hero === 'yes') bits.push('GOVX hero');
   $('#me-sum').textContent = bits.join(' · ') + ' · tap to change';
   $('#me-select').innerHTML = book.list.map((x, i) => `<option value="${i}"${i === book.active ? ' selected' : ''}>${esc(x.name || 'Unnamed')}</option>`).join('');
   $('#me-del').disabled = book.list.length < 2;

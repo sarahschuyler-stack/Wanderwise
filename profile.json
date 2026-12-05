@@ -3,7 +3,7 @@
   "travelers": 2,
   "home_airports": ["MCO", "TPA"],
   "also_check_airports": ["SFB", "PIE", "MIA", "FLL"],
-  "cruise_ports": ["Port Canaveral", "Tampa", "Miami", "Fort Lauderdale"],
+  "cruise_ports": ["Port Canaveral", "Tampa", "Miami", "Fort Lauderdale", "Palm Beach"],
   "chase_portal_cents_per_point": 1.25,
   "companion": {
     "program": "Southwest Companion Pass",

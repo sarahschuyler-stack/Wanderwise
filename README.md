@@ -14,7 +14,7 @@ Near-free travel deals from Florida. Goal: 500 gold stars, one per trip actually
 ## Deal rules
 
 - Flights: at least 20 miles per $1, all in, from Florida. 30 or more earns the Unicorn tier. 15 to 20 lands in a separate "Worth a look" list that never reaches the top 5; under 15 is rejected. Miles are straight-line there and back.
-- Cruises: under $40 per person per day, fare + taxes + port fees + gratuities.
+- Cruises: under $45 per person per day, fare + taxes + port fees + gratuities. A Margaritaville at Sea Heroes Sail Free cabin counts with a $0 fare: the taxes, port fees and gratuities still have to land under $45 a day.
 - A price is "Verified" only when a person saw it on the booking page. Everything the robot finds is an "Unverified lead". No fare is ever invented or estimated.
 
 ## Getting to the airport
@@ -23,7 +23,7 @@ Each profile holds its own estimate of the car cost (gas, tolls, parking, round 
 
 ## Adding a deal you verified yourself
 
-Add an object to `deals` in `deals.json` with `"manual": true`, `"status": "verified"` and a `verified_at` timestamp. Cruises need a `cruise` block (`fare_usd`, `taxes_fees_usd`, `gratuities_usd`, `nights`) and `per_day_usd`. Manual deals stay until their `expires.date` and are dropped if they break the rules.
+Add an object to `deals` in `deals.json` with `"manual": true`, `"status": "verified"` and a `verified_at` timestamp. Cruises need a `cruise` block (`fare_usd`, `taxes_fees_usd`, `gratuities_usd`, `nights`) and `per_day_usd`. For a Heroes Sail Free cabin set `fare_usd` to 0 and add `"heroes_fare": true`; the card then says it needs GOVX verification. Manual deals stay until their `expires.date` and are dropped if they break the rules.
 
 ## One-time setup
 

@@ -11,7 +11,7 @@ const LOOK_MILES_PER_DOLLAR = 15; // below this a flight is rejected
 const MIN_MILES_PER_DOLLAR = 20; // the real bar: only these can make the top 5
 const UNICORN_MILES_PER_DOLLAR = 30; // top tier: the "that can't be real" fares
 const tierOf = mpd => (mpd >= UNICORN_MILES_PER_DOLLAR ? 'unicorn' : mpd >= MIN_MILES_PER_DOLLAR ? 'steal' : 'look');
-const MAX_CRUISE_PER_DAY = 40;
+const MAX_CRUISE_PER_DAY = 45; // per person per day: fare + taxes + port fees + gratuities
 const LEAD_LIFETIME_DAYS = 3; // fares in deal posts usually vanish within days
 const DROP_AFTER_DAYS = 7;
 
@@ -108,7 +108,7 @@ async function stillAlive(deal) {
   catch { return true; } // a network hiccup is not proof the deal died
 }
 
-const score = d => (d.tier === 'look' ? -500 : 0) + (d.tab === 'flights' ? d.miles_per_dollar : d.tab === 'cruises' ? 1000 / (d.per_day_usd || 40) : 10) + (d.status === 'verified' ? 1000 : 0);
+const score = d => (d.tier === 'look' ? -500 : 0) + (d.tab === 'flights' ? d.miles_per_dollar : d.tab === 'cruises' ? 1000 / (d.per_day_usd || MAX_CRUISE_PER_DAY) : 10) + (d.status === 'verified' ? 1000 : 0);
 
 function digestLines(deals, siteUrl) {
   const top = deals.filter(d => d.tier !== 'look').sort((a, b) => score(b) - score(a)).slice(0, 5);
