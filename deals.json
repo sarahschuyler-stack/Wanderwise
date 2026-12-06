@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T23:23:51.757Z",
+  "updated_at": "2026-12-06T07:54:38.604Z",
   "rules": {
     "worth_a_look_miles_per_dollar": 15,
     "min_miles_per_dollar": 20,
@@ -41,7 +41,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-05T19:23:13.000Z",
-      "last_checked": "2026-12-05T23:23:53.357Z",
+      "last_checked": "2026-12-06T07:54:40.424Z",
       "expires": {
         "date": "2026-12-08",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -71,7 +71,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-05T17:23:16.000Z",
-      "last_checked": "2026-12-05T23:23:53.357Z",
+      "last_checked": "2026-12-06T07:54:40.424Z",
       "expires": {
         "date": "2026-12-08",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -102,7 +102,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-04T17:23:10.000Z",
-      "last_checked": "2026-12-05T23:23:51.757Z",
+      "last_checked": "2026-12-06T07:54:38.604Z",
       "expires": {
         "date": "2026-12-07",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -133,7 +133,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-03T17:23:58.000Z",
-      "last_checked": "2026-12-05T23:23:51.757Z",
+      "last_checked": "2026-12-06T07:54:38.604Z",
       "expires": {
         "date": "2026-12-06",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -142,37 +142,6 @@
         "how": "Departs MIA. Drive (about 3.5 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
         "total_trip_cost_usd": null,
         "cost_note": "$510 fare plus getting to MIA (not priced)."
-      }
-    },
-    {
-      "id": "theflightdeal:https://www.theflightdeal.com/2026/12/02/american-miami-dublin-ireland-500-basic-economy-740-regular-economy-roundtrip-including-all-taxes/",
-      "tab": "flights",
-      "title": "MIA to Dublin, Ireland",
-      "airline": "American",
-      "origin": "MIA",
-      "destination": "Dublin, Ireland",
-      "price_usd": 500,
-      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
-      "miles_total": 8317,
-      "miles_per_dollar": 16.6,
-      "tier": "look",
-      "cents_per_mile": 6.01,
-      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
-      "book_url": "https://www.theflightdeal.com/2026/12/02/american-miami-dublin-ireland-500-basic-economy-740-regular-economy-roundtrip-including-all-taxes/",
-      "search_url": "https://www.google.com/travel/flights?q=flights%20from%20MIA%20to%20Dublin%2C%20Ireland",
-      "status": "unverified_lead",
-      "verified_at": null,
-      "source": "The Flight Deal",
-      "first_seen": "2026-12-02T17:23:14.000Z",
-      "last_checked": "2026-12-05T23:23:51.757Z",
-      "expires": {
-        "date": "2026-12-05",
-        "reason": "Source gave no end date; fares like this usually last a few days."
-      },
-      "florida": {
-        "how": "Departs MIA. Drive (about 3.5 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
-        "total_trip_cost_usd": null,
-        "cost_note": "$500 fare plus getting to MIA (not priced)."
       }
     }
   ]
