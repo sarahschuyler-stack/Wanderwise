@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T17:19:12.530Z",
+  "updated_at": "2026-12-06T23:30:13.222Z",
   "rules": {
     "worth_a_look_miles_per_dollar": 15,
     "min_miles_per_dollar": 20,
@@ -11,7 +11,7 @@
       "id": "theflightdeal",
       "name": "The Flight Deal",
       "ok": true,
-      "note": "16 posts read, 2 passed"
+      "note": "16 posts read, 1 passed"
     },
     {
       "id": "fly4free",
@@ -41,7 +41,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-05T19:23:13.000Z",
-      "last_checked": "2026-12-06T17:19:14.307Z",
+      "last_checked": "2026-12-06T23:30:13.222Z",
       "expires": {
         "date": "2026-12-08",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -71,7 +71,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-05T17:23:16.000Z",
-      "last_checked": "2026-12-06T17:19:14.307Z",
+      "last_checked": "2026-12-06T23:30:13.222Z",
       "expires": {
         "date": "2026-12-08",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -102,7 +102,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-04T17:23:10.000Z",
-      "last_checked": "2026-12-06T17:19:12.530Z",
+      "last_checked": "2026-12-06T23:30:13.222Z",
       "expires": {
         "date": "2026-12-07",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -133,7 +133,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-03T17:23:58.000Z",
-      "last_checked": "2026-12-06T17:19:12.530Z",
+      "last_checked": "2026-12-06T23:30:13.222Z",
       "expires": {
         "date": "2026-12-06",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -142,6 +142,37 @@
         "how": "Departs MIA. Drive (about 3.5 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
         "total_trip_cost_usd": null,
         "cost_note": "$510 fare plus getting to MIA (not priced)."
+      }
+    },
+    {
+      "id": "theflightdeal:https://www.theflightdeal.com/2026/12/06/alaska-air-miami-fairbanks-alaska-and-vice-versa-494-basic-economy-604-regular-economy-roundtrip-including-all-taxes/",
+      "tab": "flights",
+      "title": "MIA to Fairbanks, Alaska",
+      "airline": "Alaska Air",
+      "origin": "MIA",
+      "destination": "Fairbanks, Alaska",
+      "price_usd": 494,
+      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
+      "miles_total": 7921,
+      "miles_per_dollar": 16,
+      "tier": "look",
+      "cents_per_mile": 6.24,
+      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
+      "book_url": "https://www.theflightdeal.com/2026/12/06/alaska-air-miami-fairbanks-alaska-and-vice-versa-494-basic-economy-604-regular-economy-roundtrip-including-all-taxes/",
+      "search_url": "https://www.google.com/travel/flights?q=flights%20from%20MIA%20to%20Fairbanks%2C%20Alaska",
+      "status": "unverified_lead",
+      "verified_at": null,
+      "source": "The Flight Deal",
+      "first_seen": "2026-12-06T17:23:41.000Z",
+      "last_checked": "2026-12-06T23:30:15.377Z",
+      "expires": {
+        "date": "2026-12-09",
+        "reason": "Source gave no end date; fares like this usually last a few days."
+      },
+      "florida": {
+        "how": "Departs MIA. Drive (about 3.5 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
+        "total_trip_cost_usd": null,
+        "cost_note": "$494 fare plus getting to MIA (not priced)."
       }
     }
   ]
