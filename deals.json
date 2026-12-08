@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T08:22:28.580Z",
+  "updated_at": "2026-12-08T20:44:06.306Z",
   "rules": {
     "worth_a_look_miles_per_dollar": 15,
     "min_miles_per_dollar": 20,
@@ -41,7 +41,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-05T19:23:13.000Z",
-      "last_checked": "2026-12-08T08:22:28.580Z",
+      "last_checked": "2026-12-08T20:44:06.306Z",
       "expires": {
         "date": "2026-12-08",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -71,7 +71,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-05T17:23:16.000Z",
-      "last_checked": "2026-12-08T08:22:28.580Z",
+      "last_checked": "2026-12-08T20:44:06.306Z",
       "expires": {
         "date": "2026-12-08",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -102,7 +102,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-07T17:23:36.000Z",
-      "last_checked": "2026-12-08T08:22:30.423Z",
+      "last_checked": "2026-12-08T20:44:06.306Z",
       "expires": {
         "date": "2026-12-10",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -111,6 +111,37 @@
         "how": "Departs MIA. Drive (about 3.5 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
         "total_trip_cost_usd": null,
         "cost_note": "$944 fare plus getting to MIA (not priced)."
+      }
+    },
+    {
+      "id": "theflightdeal:https://www.theflightdeal.com/2026/12/08/american-miami-tokyo-japan-891-basic-economy-1191-regular-economy-roundtrip-including-all-taxes/",
+      "tab": "flights",
+      "title": "MIA to Tokyo, Japan",
+      "airline": "American",
+      "origin": "MIA",
+      "destination": "Tokyo, Japan",
+      "price_usd": 891,
+      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
+      "miles_total": 14847,
+      "miles_per_dollar": 16.7,
+      "tier": "look",
+      "cents_per_mile": 6,
+      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
+      "book_url": "https://www.theflightdeal.com/2026/12/08/american-miami-tokyo-japan-891-basic-economy-1191-regular-economy-roundtrip-including-all-taxes/",
+      "search_url": "https://www.google.com/travel/flights?q=flights%20from%20MIA%20to%20Tokyo%2C%20Japan",
+      "status": "unverified_lead",
+      "verified_at": null,
+      "source": "The Flight Deal",
+      "first_seen": "2026-12-08T17:23:33.000Z",
+      "last_checked": "2026-12-08T20:44:07.963Z",
+      "expires": {
+        "date": "2026-12-11",
+        "reason": "Source gave no end date; fares like this usually last a few days."
+      },
+      "florida": {
+        "how": "Departs MIA. Drive (about 3.5 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
+        "total_trip_cost_usd": null,
+        "cost_note": "$891 fare plus getting to MIA (not priced)."
       }
     },
     {
@@ -133,7 +164,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-06T17:23:41.000Z",
-      "last_checked": "2026-12-08T08:22:28.580Z",
+      "last_checked": "2026-12-08T20:44:06.306Z",
       "expires": {
         "date": "2026-12-09",
         "reason": "Source gave no end date; fares like this usually last a few days."
