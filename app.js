@@ -23,6 +23,7 @@ function loadBook(profile) {
   if (!book.list.length) {
     const first = blank('Me');
     first.travelers = profile.travelers || 2;
+    first.hero = profile.govx_hero ? 'yes' : '';
     first.chase_cpp = String(profile.chase_portal_cents_per_point || 1.25);
     first.airports = profile.home_airports || first.airports;
     book = { active: 0, list: [first] };
@@ -33,7 +34,7 @@ function loadBook(profile) {
     p.car_cost_home = '90'; p.car_cost_south = '160'; delete p.south_fl_cost;
     if (p.name === 'Me' && +p.travelers === 1) p.travelers = 2;
   });
-  book.list.forEach(p => { if (p.hero === undefined) p.hero = ''; }); // profiles saved before the Heroes field
+  book.list.forEach((p, i) => { if (p.hero === undefined) p.hero = i === 0 && profile.govx_hero ? 'yes' : ''; }); // profiles saved before the Heroes field
 }
 const saveBook = () => { try { localStorage.setItem(KEY, JSON.stringify(book)); } catch {} };
 const passLive = p => p.companion_active === 'yes' && (!p.companion_expires || new Date(p.companion_expires + 'T23:59:59') >= new Date());
