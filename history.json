@@ -1,5 +1,22 @@
 [
   {
+    "at": "2026-12-11T22:12:50.007Z",
+    "total": 8,
+    "top_tier": 3,
+    "added": [
+      "TPA to Portland",
+      "FLL to Los Angeles",
+      "FLL to Dallas"
+    ],
+    "removed": [],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 3 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 0
+  },
+  {
     "at": "2026-12-11T04:33:05.492Z",
     "total": 5,
     "top_tier": 2,
