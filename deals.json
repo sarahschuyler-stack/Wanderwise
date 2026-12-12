@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T22:12:50.007Z",
+  "updated_at": "2026-12-12T11:54:25.447Z",
   "rules": {
     "worth_a_look_miles_per_dollar": 15,
     "min_miles_per_dollar": 20,
@@ -41,7 +41,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-10T19:23:04.000Z",
-      "last_checked": "2026-12-11T22:12:50.007Z",
+      "last_checked": "2026-12-12T11:54:25.447Z",
       "expires": {
         "date": "2026-12-13",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -71,7 +71,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-11T19:23:19.000Z",
-      "last_checked": "2026-12-11T22:12:51.763Z",
+      "last_checked": "2026-12-12T11:54:27.260Z",
       "expires": {
         "date": "2026-12-14",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -101,7 +101,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-10T17:23:42.000Z",
-      "last_checked": "2026-12-11T22:12:50.007Z",
+      "last_checked": "2026-12-12T11:54:25.447Z",
       "expires": {
         "date": "2026-12-13",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -132,7 +132,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-11T17:53:24.000Z",
-      "last_checked": "2026-12-11T22:12:51.763Z",
+      "last_checked": "2026-12-12T11:54:27.260Z",
       "expires": {
         "date": "2026-12-14",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -163,7 +163,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-09T17:23:10.000Z",
-      "last_checked": "2026-12-11T22:12:50.007Z",
+      "last_checked": "2026-12-12T11:54:25.447Z",
       "expires": {
         "date": "2026-12-12",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -194,7 +194,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-11T17:23:50.000Z",
-      "last_checked": "2026-12-11T22:12:51.763Z",
+      "last_checked": "2026-12-12T11:54:27.261Z",
       "expires": {
         "date": "2026-12-14",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -203,37 +203,6 @@
         "how": "Departs FLL. Drive (about 3 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
         "total_trip_cost_usd": null,
         "cost_note": "$127 fare plus getting to FLL (not priced)."
-      }
-    },
-    {
-      "id": "theflightdeal:https://www.theflightdeal.com/2026/12/08/american-miami-tokyo-japan-891-basic-economy-1191-regular-economy-roundtrip-including-all-taxes/",
-      "tab": "flights",
-      "title": "MIA to Tokyo, Japan",
-      "airline": "American",
-      "origin": "MIA",
-      "destination": "Tokyo, Japan",
-      "price_usd": 891,
-      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
-      "miles_total": 14847,
-      "miles_per_dollar": 16.7,
-      "tier": "look",
-      "cents_per_mile": 6,
-      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
-      "book_url": "https://www.theflightdeal.com/2026/12/08/american-miami-tokyo-japan-891-basic-economy-1191-regular-economy-roundtrip-including-all-taxes/",
-      "search_url": "https://www.google.com/travel/flights?q=flights%20from%20MIA%20to%20Tokyo%2C%20Japan",
-      "status": "unverified_lead",
-      "verified_at": null,
-      "source": "The Flight Deal",
-      "first_seen": "2026-12-08T17:23:33.000Z",
-      "last_checked": "2026-12-11T22:12:50.007Z",
-      "expires": {
-        "date": "2026-12-11",
-        "reason": "Source gave no end date; fares like this usually last a few days."
-      },
-      "florida": {
-        "how": "Departs MIA. Drive (about 3.5 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
-        "total_trip_cost_usd": null,
-        "cost_note": "$891 fare plus getting to MIA (not priced)."
       }
     },
     {
@@ -256,7 +225,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-10T19:28:35.000Z",
-      "last_checked": "2026-12-11T22:12:50.007Z",
+      "last_checked": "2026-12-12T11:54:25.447Z",
       "expires": {
         "date": "2026-12-13",
         "reason": "Source gave no end date; fares like this usually last a few days."
