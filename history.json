@@ -1,5 +1,22 @@
 [
   {
+    "at": "2026-12-14T09:02:26.464Z",
+    "total": 4,
+    "top_tier": 1,
+    "added": [],
+    "removed": [
+      "MCO to Portland",
+      "MIA to Stockholm, Sweden",
+      "FLL to Los Angeles"
+    ],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 0 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 1
+  },
+  {
     "at": "2026-12-13T04:45:33.615Z",
     "total": 7,
     "top_tier": 3,
