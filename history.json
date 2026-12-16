@@ -1,5 +1,20 @@
 [
   {
+    "at": "2026-12-16T03:01:42.372Z",
+    "total": 0,
+    "top_tier": 0,
+    "added": [],
+    "removed": [
+      "FLL to Houston"
+    ],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 0 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 1
+  },
+  {
     "at": "2026-12-15T06:53:19.402Z",
     "total": 1,
     "top_tier": 0,
