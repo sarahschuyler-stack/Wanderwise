@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T03:22:38.581Z",
+  "updated_at": "2026-12-17T10:20:27.642Z",
   "rules": {
     "worth_a_look_miles_per_dollar": 15,
     "min_miles_per_dollar": 20,
@@ -41,7 +41,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-16T17:23:36.000Z",
-      "last_checked": "2026-12-17T03:22:40.637Z",
+      "last_checked": "2026-12-17T10:20:29.650Z",
       "expires": {
         "date": "2026-12-19",
         "reason": "Source gave no end date; fares like this usually last a few days."
