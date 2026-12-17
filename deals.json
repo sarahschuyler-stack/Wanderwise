@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T10:20:27.642Z",
+  "updated_at": "2026-12-17T16:46:31.073Z",
   "rules": {
     "worth_a_look_miles_per_dollar": 15,
     "min_miles_per_dollar": 20,
@@ -10,8 +10,8 @@
     {
       "id": "theflightdeal",
       "name": "The Flight Deal",
-      "ok": true,
-      "note": "16 posts read, 1 passed"
+      "ok": false,
+      "note": "HTTP 403"
     },
     {
       "id": "fly4free",
@@ -41,7 +41,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-16T17:23:36.000Z",
-      "last_checked": "2026-12-17T10:20:29.650Z",
+      "last_checked": "2026-12-17T16:46:31.073Z",
       "expires": {
         "date": "2026-12-19",
         "reason": "Source gave no end date; fares like this usually last a few days."

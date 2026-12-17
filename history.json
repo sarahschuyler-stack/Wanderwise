@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-17T16:46:31.073Z",
+    "total": 1,
+    "top_tier": 1,
+    "added": [],
+    "removed": [],
+    "sources": [
+      "failed: The Flight Deal (HTTP 403)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 0
+  },
+  {
     "at": "2026-12-16T22:42:28.332Z",
     "total": 1,
     "top_tier": 1,
