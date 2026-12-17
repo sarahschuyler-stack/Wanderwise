@@ -1,5 +1,21 @@
 [
   {
+    "at": "2026-12-17T21:24:20.750Z",
+    "total": 3,
+    "top_tier": 3,
+    "added": [
+      "MIA to Portland",
+      "FLL to San Diego"
+    ],
+    "removed": [],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 2 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 0
+  },
+  {
     "at": "2026-12-17T16:46:31.073Z",
     "total": 1,
     "top_tier": 1,

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T16:46:31.073Z",
+  "updated_at": "2026-12-17T21:24:20.750Z",
   "rules": {
     "worth_a_look_miles_per_dollar": 15,
     "min_miles_per_dollar": 20,
@@ -10,8 +10,8 @@
     {
       "id": "theflightdeal",
       "name": "The Flight Deal",
-      "ok": false,
-      "note": "HTTP 403"
+      "ok": true,
+      "note": "16 posts read, 2 passed"
     },
     {
       "id": "fly4free",
@@ -21,6 +21,37 @@
     }
   ],
   "deals": [
+    {
+      "id": "theflightdeal:https://www.theflightdeal.com/2026/12/17/alaska-air-portland-miami-and-vice-versa-224-basic-economy-315-regular-economy-roundtrip-including-all-taxes/",
+      "tab": "flights",
+      "title": "MIA to Portland",
+      "airline": "Alaska Air",
+      "origin": "MIA",
+      "destination": "Portland",
+      "price_usd": 224,
+      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
+      "miles_total": 5394,
+      "miles_per_dollar": 24.1,
+      "tier": "steal",
+      "cents_per_mile": 4.15,
+      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
+      "book_url": "https://www.theflightdeal.com/2026/12/17/alaska-air-portland-miami-and-vice-versa-224-basic-economy-315-regular-economy-roundtrip-including-all-taxes/",
+      "search_url": "https://www.google.com/travel/flights?q=flights%20from%20MIA%20to%20Portland",
+      "status": "unverified_lead",
+      "verified_at": null,
+      "source": "The Flight Deal",
+      "first_seen": "2026-12-17T19:23:51.000Z",
+      "last_checked": "2026-12-17T21:24:22.537Z",
+      "expires": {
+        "date": "2026-12-20",
+        "reason": "Source gave no end date; fares like this usually last a few days."
+      },
+      "florida": {
+        "how": "Departs MIA. Drive (about 3.5 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
+        "total_trip_cost_usd": null,
+        "cost_note": "$224 fare plus getting to MIA (not priced)."
+      }
+    },
     {
       "id": "theflightdeal:https://www.theflightdeal.com/2026/12/16/delta-miami-seattle-and-vice-versa-237-basic-economy-277-regular-economy-roundtrip-including-all-taxes/",
       "tab": "flights",
@@ -41,7 +72,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-16T17:23:36.000Z",
-      "last_checked": "2026-12-17T16:46:31.073Z",
+      "last_checked": "2026-12-17T21:24:20.750Z",
       "expires": {
         "date": "2026-12-19",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -50,6 +81,37 @@
         "how": "Departs MIA. Drive (about 3.5 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
         "total_trip_cost_usd": null,
         "cost_note": "$237 fare plus getting to MIA (not priced)."
+      }
+    },
+    {
+      "id": "theflightdeal:https://www.theflightdeal.com/2026/12/17/alaska-air-fort-lauderdale-san-diego-and-vice-versa-208-basic-economy-299-regular-economy-roundtrip-including-all-taxes/",
+      "tab": "flights",
+      "title": "FLL to San Diego",
+      "airline": "Alaska Air",
+      "origin": "FLL",
+      "destination": "San Diego",
+      "price_usd": 208,
+      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
+      "miles_total": 4529,
+      "miles_per_dollar": 21.8,
+      "tier": "steal",
+      "cents_per_mile": 4.59,
+      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
+      "book_url": "https://www.theflightdeal.com/2026/12/17/alaska-air-fort-lauderdale-san-diego-and-vice-versa-208-basic-economy-299-regular-economy-roundtrip-including-all-taxes/",
+      "search_url": "https://www.google.com/travel/flights?q=flights%20from%20FLL%20to%20San%20Diego",
+      "status": "unverified_lead",
+      "verified_at": null,
+      "source": "The Flight Deal",
+      "first_seen": "2026-12-17T17:23:30.000Z",
+      "last_checked": "2026-12-17T21:24:22.537Z",
+      "expires": {
+        "date": "2026-12-20",
+        "reason": "Source gave no end date; fares like this usually last a few days."
+      },
+      "florida": {
+        "how": "Departs FLL. Drive (about 3 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
+        "total_trip_cost_usd": null,
+        "cost_note": "$208 fare plus getting to FLL (not priced)."
       }
     }
   ]
