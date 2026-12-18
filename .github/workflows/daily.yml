@@ -64,7 +64,12 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add deals.json history.json
           git diff --cached --quiet || git commit -m "Deal update"
-          git push
+          # If someone pushed to main while the hunt ran, pick up their work and try again.
+          for i in 1 2 3; do
+            git push && exit 0
+            git pull --rebase origin main
+          done
+          exit 1
 
   deploy:
     needs: update
