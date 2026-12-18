@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T15:52:58.052Z",
+  "updated_at": "2026-12-18T20:39:48.568Z",
   "rules": {
     "worth_a_look_miles_per_dollar": 15,
     "min_miles_per_dollar": 20,
@@ -11,7 +11,7 @@
       "id": "theflightdeal",
       "name": "The Flight Deal",
       "ok": true,
-      "note": "16 posts read, 2 passed"
+      "note": "16 posts read, 1 passed"
     },
     {
       "id": "fly4free",
@@ -41,7 +41,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-17T19:23:51.000Z",
-      "last_checked": "2026-12-18T15:52:59.699Z",
+      "last_checked": "2026-12-18T20:39:48.568Z",
       "expires": {
         "date": "2026-12-20",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -72,7 +72,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-16T17:23:36.000Z",
-      "last_checked": "2026-12-18T15:52:58.052Z",
+      "last_checked": "2026-12-18T20:39:48.568Z",
       "expires": {
         "date": "2026-12-19",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -103,7 +103,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-17T17:23:30.000Z",
-      "last_checked": "2026-12-18T15:52:59.699Z",
+      "last_checked": "2026-12-18T20:39:48.568Z",
       "expires": {
         "date": "2026-12-20",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -112,6 +112,37 @@
         "how": "Departs FLL. Drive (about 3 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
         "total_trip_cost_usd": null,
         "cost_note": "$208 fare plus getting to FLL (not priced)."
+      }
+    },
+    {
+      "id": "theflightdeal:https://www.theflightdeal.com/2026/12/18/united-miami-manila-philippines-929-basic-economy-1169-regular-economy-roundtrip-including-all-taxes-2/",
+      "tab": "flights",
+      "title": "MIA to Manila, Philippines",
+      "airline": "United",
+      "origin": "MIA",
+      "destination": "Manila, Philippines",
+      "price_usd": 929,
+      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
+      "miles_total": 18610,
+      "miles_per_dollar": 20,
+      "tier": "steal",
+      "cents_per_mile": 4.99,
+      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
+      "book_url": "https://www.theflightdeal.com/2026/12/18/united-miami-manila-philippines-929-basic-economy-1169-regular-economy-roundtrip-including-all-taxes-2/",
+      "search_url": "https://www.google.com/travel/flights?q=flights%20from%20MIA%20to%20Manila%2C%20Philippines",
+      "status": "unverified_lead",
+      "verified_at": null,
+      "source": "The Flight Deal",
+      "first_seen": "2026-12-18T17:23:20.000Z",
+      "last_checked": "2026-12-18T20:39:50.255Z",
+      "expires": {
+        "date": "2026-12-21",
+        "reason": "Source gave no end date; fares like this usually last a few days."
+      },
+      "florida": {
+        "how": "Departs MIA. Drive (about 3.5 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
+        "total_trip_cost_usd": null,
+        "cost_note": "$929 fare plus getting to MIA (not priced)."
       }
     }
   ]
