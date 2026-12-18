@@ -1,5 +1,463 @@
 [
   {
+    "at": "2026-12-18T20:39:48.568Z",
+    "total": 4,
+    "top_tier": 4,
+    "added": [
+      "MIA to Manila, Philippines"
+    ],
+    "removed": [],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 1 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 0
+  },
+  {
+    "at": "2026-12-17T21:24:20.750Z",
+    "total": 3,
+    "top_tier": 3,
+    "added": [
+      "MIA to Portland",
+      "FLL to San Diego"
+    ],
+    "removed": [],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 2 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 0
+  },
+  {
+    "at": "2026-12-17T16:46:31.073Z",
+    "total": 1,
+    "top_tier": 1,
+    "added": [],
+    "removed": [],
+    "sources": [
+      "failed: The Flight Deal (HTTP 403)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 0
+  },
+  {
+    "at": "2026-12-16T22:42:28.332Z",
+    "total": 1,
+    "top_tier": 1,
+    "added": [
+      "MIA to Seattle"
+    ],
+    "removed": [],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 1 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 0
+  },
+  {
+    "at": "2026-12-16T03:01:42.372Z",
+    "total": 0,
+    "top_tier": 0,
+    "added": [],
+    "removed": [
+      "FLL to Houston"
+    ],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 0 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 1
+  },
+  {
+    "at": "2026-12-15T06:53:19.402Z",
+    "total": 1,
+    "top_tier": 0,
+    "added": [],
+    "removed": [
+      "TPA to Portland",
+      "FLL to Los Angeles",
+      "FLL to Dallas"
+    ],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 0 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 1
+  },
+  {
+    "at": "2026-12-14T09:02:26.464Z",
+    "total": 4,
+    "top_tier": 1,
+    "added": [],
+    "removed": [
+      "MCO to Portland",
+      "MIA to Stockholm, Sweden",
+      "FLL to Los Angeles"
+    ],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 0 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 1
+  },
+  {
+    "at": "2026-12-13T04:45:33.615Z",
+    "total": 7,
+    "top_tier": 3,
+    "added": [
+      "FLL to Houston"
+    ],
+    "removed": [
+      "MIA to Seattle"
+    ],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 1 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 0
+  },
+  {
+    "at": "2026-12-12T11:54:25.447Z",
+    "total": 7,
+    "top_tier": 3,
+    "added": [],
+    "removed": [
+      "MIA to Tokyo, Japan"
+    ],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 3 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 0
+  },
+  {
+    "at": "2026-12-11T22:12:50.007Z",
+    "total": 8,
+    "top_tier": 3,
+    "added": [
+      "TPA to Portland",
+      "FLL to Los Angeles",
+      "FLL to Dallas"
+    ],
+    "removed": [],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 3 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 0
+  },
+  {
+    "at": "2026-12-11T04:33:05.492Z",
+    "total": 5,
+    "top_tier": 2,
+    "added": [
+      "MCO to Portland",
+      "MIA to Stockholm, Sweden",
+      "FLL to Los Angeles"
+    ],
+    "removed": [
+      "MIA to Taipei, Taiwan"
+    ],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 3 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 0
+  },
+  {
+    "at": "2026-12-10T10:34:18.765Z",
+    "total": 3,
+    "top_tier": 0,
+    "added": [],
+    "removed": [
+      "MIA to Fairbanks, Alaska"
+    ],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 1 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 0
+  },
+  {
+    "at": "2026-12-09T21:28:03.443Z",
+    "total": 4,
+    "top_tier": 0,
+    "added": [
+      "MIA to Seattle"
+    ],
+    "removed": [],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 1 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 0
+  },
+  {
+    "at": "2026-12-09T05:57:34.217Z",
+    "total": 3,
+    "top_tier": 0,
+    "added": [],
+    "removed": [
+      "MCO to Portland",
+      "MIA to Mumbai, India"
+    ],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 1 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 0
+  },
+  {
+    "at": "2026-12-08T20:44:06.306Z",
+    "total": 5,
+    "top_tier": 2,
+    "added": [
+      "MIA to Tokyo, Japan"
+    ],
+    "removed": [],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 1 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 0
+  },
+  {
+    "at": "2026-12-08T08:22:28.580Z",
+    "total": 4,
+    "top_tier": 2,
+    "added": [],
+    "removed": [
+      "MIA to New Delhi, India"
+    ],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 1 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 0
+  },
+  {
+    "at": "2026-12-07T23:05:34.582Z",
+    "total": 5,
+    "top_tier": 2,
+    "added": [
+      "MIA to Taipei, Taiwan"
+    ],
+    "removed": [],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 1 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 0
+  },
+  {
+    "at": "2026-12-07T08:41:35.614Z",
+    "total": 4,
+    "top_tier": 2,
+    "added": [],
+    "removed": [
+      "MIA to Milan, Italy"
+    ],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 1 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 0
+  },
+  {
+    "at": "2026-12-06T23:30:13.222Z",
+    "total": 5,
+    "top_tier": 2,
+    "added": [
+      "MIA to Fairbanks, Alaska"
+    ],
+    "removed": [],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 1 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 0
+  },
+  {
+    "at": "2026-12-06T07:54:38.604Z",
+    "total": 4,
+    "top_tier": 2,
+    "added": [],
+    "removed": [
+      "MIA to Dublin, Ireland"
+    ],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 2 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 1
+  },
+  {
+    "at": "2026-12-05T23:23:51.757Z",
+    "total": 5,
+    "top_tier": 2,
+    "added": [
+      "MCO to Portland",
+      "MIA to Mumbai, India"
+    ],
+    "removed": [],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 2 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 1
+  },
+  {
+    "at": "2026-12-05T08:09:41.337Z",
+    "total": 3,
+    "top_tier": 0,
+    "added": [],
+    "removed": [
+      "MIA to Portland",
+      "MCO to San Francisco",
+      "MIA to Las Vegas, Nevada",
+      "FLL to Phoenix"
+    ],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 1 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 0
+  },
+  {
+    "at": "2026-12-04T23:54:45.174Z",
+    "total": 7,
+    "top_tier": 3,
+    "added": [],
+    "removed": [],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 1 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 0
+  },
+  {
+    "at": "2026-12-04T23:52:58.896Z",
+    "total": 7,
+    "top_tier": 3,
+    "added": [],
+    "removed": [],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 1 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 0
+  },
+  {
+    "at": "2026-12-04T19:28:11.468Z",
+    "total": 7,
+    "top_tier": 3,
+    "added": [
+      "MIA to New Delhi, India"
+    ],
+    "removed": [],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 1 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 0
+  },
+  {
+    "at": "2026-12-04T10:26:36.079Z",
+    "total": 6,
+    "top_tier": 3,
+    "added": [],
+    "removed": [
+      "MIA to Venice, Italy"
+    ],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 1 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 0
+  },
+  {
+    "at": "2026-12-03T20:00:45.988Z",
+    "total": 7,
+    "top_tier": 3,
+    "added": [
+      "MIA to Milan, Italy"
+    ],
+    "removed": [],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 1 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 0
+  },
+  {
+    "at": "2026-12-02T17:53:27.461Z",
+    "total": 6,
+    "top_tier": 3,
+    "added": [
+      "MIA to Dublin, Ireland"
+    ],
+    "removed": [],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 4 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 0
+  },
+  {
+    "at": "2026-12-02T12:30:54.346Z",
+    "total": 5,
+    "top_tier": 3,
+    "added": [],
+    "removed": [],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 4 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 0
+  },
+  {
+    "at": "2026-12-01T23:12:50.938Z",
+    "total": 5,
+    "top_tier": 3,
+    "added": [],
+    "removed": [],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 4 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 0
+  },
+  {
     "at": "2026-12-01T20:19:07.312Z",
     "total": 5,
     "top_tier": 3,
