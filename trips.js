@@ -105,6 +105,7 @@ function linksHtml(t, kind) {
   const to = (t.destination || '').trim();
   if (!to) return '<span class="muted small">Add a destination for one-tap searches.</span>';
   const q = encodeURIComponent, from = (t.origin || '').trim(), n = people(t), dated = t.start && t.end;
+  // Kayak's path misreads "City, ST" (Portland, OR came back as Orlando), so it gets City-ST.
   const span = dated ? ` ${t.start} to ${t.end}` : '';
   const list = {
     airfare: [['Google Flights', `https://www.google.com/travel/flights?q=${q(`flights${from ? ' from ' + from : ''} to ${to}${dated ? ` on ${t.start} through ${t.end}` : ''}${n > 1 ? ` for ${n} passengers` : ''}`)}`]],
@@ -113,7 +114,7 @@ function linksHtml(t, kind) {
       ['Trains and buses there', `https://www.google.com/search?q=${q(`${to} airport train or bus to city center`)}`]
     ],
     car: [
-      ['Kayak cars', `https://www.kayak.com/cars/${q(to)}${dated ? `/${t.start}/${t.end}` : ''}`],
+      ['Kayak cars', `https://www.kayak.com/cars/${q(to.replace(/\s*,\s*/g, '-'))}${dated ? `/${t.start}/${t.end}` : ''}`],
       ['Search rental cars', `https://www.google.com/search?q=${q(`rental car ${to}${span}`)}`]
     ],
     lodging: [
