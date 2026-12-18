@@ -107,7 +107,7 @@ function linksHtml(t, kind) {
   const q = encodeURIComponent, from = (t.origin || '').trim(), n = people(t), dated = t.start && t.end;
   const span = dated ? ` ${t.start} to ${t.end}` : '';
   const list = {
-    airfare: [['Google Flights', `https://www.google.com/travel/flights?q=${q(`flights${from ? ' from ' + from : ''} to ${to}${dated ? ` on ${t.start} through ${t.end}` : ''}`)}`]],
+    airfare: [['Google Flights', `https://www.google.com/travel/flights?q=${q(`flights${from ? ' from ' + from : ''} to ${to}${dated ? ` on ${t.start} through ${t.end}` : ''}${n > 1 ? ` for ${n} passengers` : ''}`)}`]],
     transit: [
       ['Transit directions', `https://www.google.com/maps/dir/?api=1&destination=${q(to)}&travelmode=transit`],
       ['Trains and buses there', `https://www.google.com/search?q=${q(`${to} airport train or bus to city center`)}`]
