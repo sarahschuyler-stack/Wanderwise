@@ -54,7 +54,19 @@
       "tab": "cruises",
       "name": "Vacations To Go 90-Day Ticker",
       "url": "https://www.vacationstogo.com/ticker.cfm",
-      "why": "Could not be reached by the job; check by hand"
+      "why": "Blocks the robot. When you find one under $45 a day all in, send it over and it goes on the board"
+    },
+    {
+      "tab": "cruises",
+      "name": "Margaritaville at Sea: Heroes Sail Free",
+      "url": "https://www.margaritavilleatsea.com/current-offers/thank-you-for-your-service-month",
+      "why": "$0 fare for two in an interior cabin on select dates (Islander from Tampa, Paradise from Palm Beach). You pay taxes, fees, port expenses and gratuities. Needs GOVX verification; prices show only after you sign in"
+    },
+    {
+      "tab": "cruises",
+      "name": "Margaritaville at Sea last-minute deals",
+      "url": "https://www.margaritavilleatsea.com/current-offers/last-minute-cruise-deals",
+      "why": "Prices load inside the booking engine; check by hand"
     },
     {
       "tab": "cruises",

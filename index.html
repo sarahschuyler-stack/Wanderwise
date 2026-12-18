@@ -62,6 +62,9 @@
           <input name="car_cost_south" type="number" inputmode="numeric" min="0" placeholder="gas + parking">
         </label>
         <p class="muted small wide">Your own estimate of gas, tolls and parking for the whole car. It gets split across the travelers and added to every flight.</p>
+        <label class="wide">Heroes Sail Free: verified with GOVX? (military, veteran, first responder, teacher, medical, government)
+          <select name="hero"><option value="">No, or not sure</option><option value="yes">Yes</option></select>
+        </label>
         <label class="wide">Cruise status <input name="cruise_status" type="text" maxlength="80" placeholder="e.g. Carnival Gold, MSC Silver, or none yet"></label>
         <fieldset class="wide"><legend>Will fly from</legend><div id="me-airports" class="chips"></div></fieldset>
       </form>
