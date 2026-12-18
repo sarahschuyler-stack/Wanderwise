@@ -2,13 +2,17 @@ name: Daily deals
 
 on:
   schedule:
-    # The hunt runs every hour. Minute 47 keeps it off the top of the hour, when GitHub is busiest.
+    # The hunt runs every hour. Minute 23 keeps it off the top of the hour, when GitHub is busiest.
     # The 6am Eastern run (worked out below, so daylight saving is handled) also sends the top 5.
     - cron: '23 * * * *'
   workflow_dispatch:
     inputs:
       deploy_only:
         description: Redeploy the page without searching for deals
+        type: boolean
+        default: false
+      quiet:
+        description: Skip the top 5 message (the page's Update now button sets this)
         type: boolean
         default: false
   push:
@@ -32,7 +36,9 @@ jobs:
       - id: guard
         run: |
           echo "go=true" >> "$GITHUB_OUTPUT"
-          if [ "${{ github.event_name }}" != "schedule" ] || [ "$(TZ=America/New_York date +%H)" = "06" ]; then
+          if [ "${{ inputs.quiet }}" = "true" ]; then
+            echo "flags=--no-digest" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" != "schedule" ] || [ "$(TZ=America/New_York date +%H)" = "06" ]; then
             echo "flags=--morning" >> "$GITHUB_OUTPUT"
           else
             echo "flags=--no-digest" >> "$GITHUB_OUTPUT"
@@ -66,7 +72,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment3.outputs.page_url || steps.deployment2.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -79,5 +85,25 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      # GitHub's deploy step sometimes fails on its side ("0 artifacts found", "Deployment failed",
+      # or stuck queued). Seen in 6 of 31 scheduled runs. Try up to 3 times before giving up.
       - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          timeout: 240000
+      - name: Wait, then retry deploy (attempt 2)
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 45
+      - id: deployment2
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          timeout: 240000
+      - name: Wait, then retry deploy (attempt 3)
+        if: steps.deployment.outcome == 'failure' && steps.deployment2.outcome == 'failure'
+        run: sleep 90
+      - id: deployment3
+        if: steps.deployment.outcome == 'failure' && steps.deployment2.outcome == 'failure'
         uses: actions/deploy-pages@v4
