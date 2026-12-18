@@ -11,6 +11,10 @@ on:
         description: Redeploy the page without searching for deals
         type: boolean
         default: false
+      quiet:
+        description: Skip the top 5 message (the page's Update now button sets this)
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -32,7 +36,9 @@ jobs:
       - id: guard
         run: |
           echo "go=true" >> "$GITHUB_OUTPUT"
-          if [ "${{ github.event_name }}" != "schedule" ] || [ "$(TZ=America/New_York date +%H)" = "06" ]; then
+          if [ "${{ inputs.quiet }}" = "true" ]; then
+            echo "flags=--no-digest" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" != "schedule" ] || [ "$(TZ=America/New_York date +%H)" = "06" ]; then
             echo "flags=--morning" >> "$GITHUB_OUTPUT"
           else
             echo "flags=--no-digest" >> "$GITHUB_OUTPUT"

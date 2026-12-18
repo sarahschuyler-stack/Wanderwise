@@ -17,13 +17,27 @@ Near-free travel deals from Florida. Goal: 500 gold stars, one per trip actually
 - Cruises: under $40 per person per day, fare + taxes + port fees + gratuities.
 - A price is "Verified" only when a person saw it on the booking page. Everything the robot finds is an "Unverified lead". No fare is ever invented or estimated.
 
+## Purchase links
+
+Every deal has a **Book it** button. For flights the robot reads the deal post and builds a Google Flights link for the exact route on the post's sample dates; pick the fare there and Google passes you to the airline's checkout. The card also links the airline's own site and the original post, and shows any promo code the post says you need. No site lets a robot link straight into a paid-for cart, so this is the shortest honest path. A hand-added deal must have an `https` `book_url` that goes to the booking page, or it is dropped.
+
+## Update now
+
+The button at the top of the page starts a fresh hunt, shows a progress bar with the time left (based on how long recent hunts took), then swaps in the new deals and timestamp. The hunt runs on GitHub, so each browser needs a key once:
+
+1. GitHub > Settings > Developer settings > Fine-grained tokens > Generate new token.
+2. Repository access: only this repo. Permissions: **Actions: Read and write**.
+3. Paste it into "One-time setup" on the page. It stays in that browser.
+
+Without a key the button reloads the latest hourly results. Button-started hunts skip the top 5 message.
+
 ## Getting to the airport
 
 Each profile holds its own estimate of the car cost (gas, tolls, parking, round trip) for MCO/TPA and for MIA/FLL. It is split across the travelers and shown on every flight as a door-to-door figure. Deals from MIA or FLL show for a profile that has not ticked those airports only if they still reach 20 miles per $1 with that cost added. Defaults are placeholders ($90 and $160 per car); change them in the profile panel.
 
 ## Adding a deal you verified yourself
 
-Add an object to `deals` in `deals.json` with `"manual": true`, `"status": "verified"` and a `verified_at` timestamp. Cruises need a `cruise` block (`fare_usd`, `taxes_fees_usd`, `gratuities_usd`, `nights`) and `per_day_usd`. Manual deals stay until their `expires.date` and are dropped if they break the rules.
+Add an object to `deals` in `deals.json` with `"manual": true`, a `book_url` for the booking page, `"status": "verified"` and a `verified_at` timestamp. Cruises need a `cruise` block (`fare_usd`, `taxes_fees_usd`, `gratuities_usd`, `nights`) and `per_day_usd`. Manual deals stay until their `expires.date` and are dropped if they break the rules.
 
 ## One-time setup
 

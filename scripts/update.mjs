@@ -77,8 +77,8 @@ function flightFromPost(post, source, log) {
     tier: tierOf(milesPerDollar),
     cents_per_mile: Number(((price / miles) * 100).toFixed(2)),
     miles_note: 'Straight-line distance there and back. Connections add miles, so the real figure is at least this good.',
-    book_url: post.link,
-    search_url: `https://www.google.com/travel/flights?q=${encodeURIComponent(`flights from ${fl.code} to ${farText}`)}`,
+    post_url: post.link,
+    book_url: flightsUrl(fl.code, farText), // replaced with a dated link once the post has been read
     status: 'unverified_lead',
     verified_at: null,
     source: source.name,
@@ -91,8 +91,65 @@ function flightFromPost(post, source, log) {
   };
 }
 
-// Hand-added deals (manual: true) must still pass the rules.
+// Every deal carries a purchase link. For flights that is a Google Flights search for the exact route
+// and the post's sample dates: pick the fare there and Google hands over to the airline's checkout.
+// (No site lets a robot build a link straight into a paid-for cart, so this is the closest honest thing.)
+const flightsUrl = (from, to, dates) =>
+  `https://www.google.com/travel/flights?q=${encodeURIComponent(`Flights from ${from} to ${to}${dates ? ` on ${dates.depart} through ${dates.return}` : ''}`)}`;
+
+const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+// "January 20th – 27th, 2027", "January 28th – February 4th, 2027", "December 28th, 2026 – January 4th, 2027"
+export function parseDateRange(text) {
+  const side = t => {
+    const m = t.match(/([A-Za-z]+)?\s*(\d{1,2})(?:st|nd|rd|th)?(?:,?\s*(\d{4}))?/);
+    if (!m) return null;
+    const month = m[1] ? MONTHS.indexOf(m[1].toLowerCase()) : -1;
+    return { month, day: +m[2], year: m[3] ? +m[3] : null };
+  };
+  const parts = text.split(/\s+[–—-]\s+/);
+  if (parts.length !== 2) return null;
+  const a = side(parts[0]), b = side(parts[1]);
+  if (!a || !b || a.month < 0 || !b.year) return null;
+  if (b.month < 0) b.month = a.month;
+  if (!a.year) a.year = a.month > b.month ? b.year - 1 : b.year;
+  const fmt = d => `${d.year}-${String(d.month + 1).padStart(2, '0')}-${String(d.day).padStart(2, '0')}`;
+  const out = { depart: fmt(a), return: fmt(b) };
+  const real = s => { const d = new Date(s + 'T00:00:00Z'); return !Number.isNaN(+d) && d.toISOString().slice(0, 10) === s; };
+  return real(out.depart) && real(out.return) && out.depart < out.return ? out : null;
+}
+
+// Pull the booking details out of a deal post: sample dates, airport codes, the airline's own site, any promo code.
+export function bookingFromPost(html, deal) {
+  const text = decode(html.replace(/&nbsp;|&#160;|\u00a0/g, ' '));
+  const li = (text.match(/Sample Travel Dates?:\s*<\/h\d>\s*<ul>\s*<li>(.*?)<\/li>/s) || [])[1];
+  const dates = li ? parseDateRange(li.replace(/<[^>]+>/g, '').replace(/&#8211;|&ndash;/g, '–')) : null;
+  const flCodes = new Set(Object.values(FLORIDA).map(f => f.code));
+  const codes = [...text.matchAll(/(?:Origin|Destination):\s*<\/strong>\s*([A-Z]{3})\b/g)].map(m => m[1]);
+  const far = codes.find(c => !flCodes.has(c));
+  const airline = (text.match(/How to Buy:\s*<\/h\d>.*?<a[^>]+href="(https?:\/\/[^"]+)"/s) || [])[1];
+  const promo = (text.match(/(?:promo|discount)\s+code\s+([A-Z0-9]{4,12})\b/) || [])[1];
+  return {
+    via: 'Google Flights',
+    to: far || deal.destination,
+    dates,
+    airline_url: airline && !/theflightdeal\.com|itasoftware/.test(airline) ? airline.replace(/^http:/, 'https:') : null,
+    promo_code: promo || null
+  };
+}
+
+async function addBooking(deal) {
+  if (deal.tab !== 'flights' || deal.manual || !deal.post_url) return deal;
+  try {
+    const res = await get(deal.post_url);
+    if (!res.ok) return deal; // keep the undated link and try again next run
+    const booking = bookingFromPost(res.text, deal);
+    return { ...deal, book_url: flightsUrl(deal.origin, booking.to, booking.dates), booking };
+  } catch { return deal; }
+}
+
+// Hand-added deals (manual: true) must still pass the rules, and must carry a purchase link.
 function passesRules(d) {
+  if (!/^https:\/\//.test(d.book_url || '')) return false;
   if (d.tab === 'cruises') {
     const c = d.cruise;
     if (!c) return false;
@@ -104,7 +161,7 @@ function passesRules(d) {
 }
 
 async function stillAlive(deal) {
-  try { const r = await get(deal.book_url); return r.status !== 404 && r.status !== 410; }
+  try { const r = await get(deal.post_url || deal.book_url); return r.status !== 404 && r.status !== 410; }
   catch { return true; } // a network hiccup is not proof the deal died
 }
 
@@ -172,8 +229,14 @@ async function main() {
     const fresh = found.get(old.id);
     if (fresh) { // seen again today: keep first_seen and any human verification
       found.delete(old.id);
-      deals.push({ ...fresh, first_seen: old.first_seen, status: old.status, verified_at: old.verified_at, expires: old.expires });
+      const kept = old.booking ? { book_url: old.book_url, booking: old.booking } : {}; // post already read
+      deals.push({ ...fresh, ...kept, first_seen: old.first_seen, status: old.status, verified_at: old.verified_at, expires: old.expires });
       continue;
+    }
+    if (!old.manual && old.tab === 'flights' && !old.post_url) { // from before deals carried a purchase link
+      old.post_url = old.book_url;
+      old.book_url = flightsUrl(old.origin, old.destination);
+      delete old.search_url;
     }
     const expired = old.expires?.date && new Date(old.expires.date + 'T23:59:59Z') < now;
     const stale = !old.manual && addDays(old.first_seen, DROP_AFTER_DAYS) < now;
@@ -182,6 +245,7 @@ async function main() {
     deals.push({ ...old, ...(old.tab === 'flights' ? { tier: tierOf(old.miles_total / old.price_usd) } : {}), last_checked: iso(now) });
   }
   for (const d of found.values()) if (new Date(d.expires.date + 'T23:59:59Z') >= now) deals.push(d);
+  for (let i = 0; i < deals.length; i++) if (!deals[i].booking) deals[i] = await addBooking(deals[i]);
   deals.sort((a, b) => score(b) - score(a));
 
   const out = { updated_at: iso(now), rules: { worth_a_look_miles_per_dollar: LOOK_MILES_PER_DOLLAR, min_miles_per_dollar: MIN_MILES_PER_DOLLAR, unicorn_miles_per_dollar: UNICORN_MILES_PER_DOLLAR, max_cruise_per_person_per_day_usd: MAX_CRUISE_PER_DAY }, source_status: log.sourceStatus, deals };
@@ -217,4 +281,4 @@ async function main() {
   if (!process.argv.includes('--no-digest')) await sendDigest(digestLines(deals, `https://${owner}.github.io/${name}/`));
 }
 
-main().catch(e => { console.error(e); process.exit(1); });
+if (process.argv[1] === new URL(import.meta.url).pathname) main().catch(e => { console.error(e); process.exit(1); });
