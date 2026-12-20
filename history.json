@@ -1,5 +1,20 @@
 [
   {
+    "at": "2026-12-20T19:27:54.274Z",
+    "total": 6,
+    "top_tier": 3,
+    "added": [
+      "TPA to Phoenix"
+    ],
+    "removed": [],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 1 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 1
+  },
+  {
     "at": "2026-12-20T02:03:16.610Z",
     "total": 5,
     "top_tier": 3,
