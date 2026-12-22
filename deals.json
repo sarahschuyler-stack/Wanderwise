@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T23:10:21.267Z",
+  "updated_at": "2026-12-22T03:59:51.897Z",
   "rules": {
     "worth_a_look_miles_per_dollar": 15,
     "min_miles_per_dollar": 20,
@@ -22,47 +22,6 @@
   ],
   "deals": [
     {
-      "id": "theflightdeal:https://www.theflightdeal.com/2026/12/18/united-miami-manila-philippines-929-basic-economy-1169-regular-economy-roundtrip-including-all-taxes-2/",
-      "tab": "flights",
-      "title": "MIA to Manila, Philippines",
-      "airline": "United",
-      "origin": "MIA",
-      "destination": "Manila, Philippines",
-      "price_usd": 929,
-      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
-      "miles_total": 18610,
-      "miles_per_dollar": 20,
-      "tier": "steal",
-      "cents_per_mile": 4.99,
-      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
-      "post_url": "https://www.theflightdeal.com/2026/12/18/united-miami-manila-philippines-929-basic-economy-1169-regular-economy-roundtrip-including-all-taxes-2/",
-      "book_url": "https://www.google.com/travel/flights?q=Flights%20from%20MIA%20to%20MNL%20on%202027-04-21%20through%202027-04-28",
-      "status": "unverified_lead",
-      "verified_at": null,
-      "source": "The Flight Deal",
-      "first_seen": "2026-12-18T17:23:20.000Z",
-      "last_checked": "2026-12-21T23:10:21.267Z",
-      "expires": {
-        "date": "2026-12-21",
-        "reason": "Source gave no end date; fares like this usually last a few days."
-      },
-      "florida": {
-        "how": "Departs MIA. Drive (about 3.5 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
-        "total_trip_cost_usd": null,
-        "cost_note": "$929 fare plus getting to MIA (not priced)."
-      },
-      "booking": {
-        "via": "Google Flights",
-        "to": "MNL",
-        "dates": {
-          "depart": "2027-04-21",
-          "return": "2027-04-28"
-        },
-        "airline_url": "https://www.united.com",
-        "promo_code": null
-      }
-    },
-    {
       "id": "theflightdeal:https://www.theflightdeal.com/2026/12/20/delta-phoenix-tampa-florida-and-vice-versa-182-basic-economy-302-regular-economy-roundtrip-including-all-taxes/",
       "tab": "flights",
       "title": "TPA to Phoenix",
@@ -82,7 +41,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-20T19:18:33.000Z",
-      "last_checked": "2026-12-21T23:10:21.267Z",
+      "last_checked": "2026-12-22T03:59:51.897Z",
       "expires": {
         "date": "2026-12-23",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -122,7 +81,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-19T19:18:57.000Z",
-      "last_checked": "2026-12-21T23:10:21.267Z",
+      "last_checked": "2026-12-22T03:59:51.897Z",
       "expires": {
         "date": "2026-12-22",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -162,7 +121,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-21T17:23:06.000Z",
-      "last_checked": "2026-12-21T23:10:22.926Z",
+      "last_checked": "2026-12-22T03:59:53.960Z",
       "expires": {
         "date": "2026-12-24",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -203,7 +162,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-19T17:23:52.000Z",
-      "last_checked": "2026-12-21T23:10:21.267Z",
+      "last_checked": "2026-12-22T03:59:51.897Z",
       "expires": {
         "date": "2026-12-22",
         "reason": "Source gave no end date; fares like this usually last a few days."
