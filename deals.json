@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T11:53:16.209Z",
+  "updated_at": "2026-12-22T19:30:19.564Z",
   "rules": {
     "worth_a_look_miles_per_dollar": 15,
     "min_miles_per_dollar": 20,
@@ -41,7 +41,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-20T19:18:33.000Z",
-      "last_checked": "2026-12-22T11:53:16.209Z",
+      "last_checked": "2026-12-22T19:30:19.564Z",
       "expires": {
         "date": "2026-12-23",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -58,6 +58,47 @@
           "return": "2027-02-09"
         },
         "airline_url": "https://www.delta.com",
+        "promo_code": null
+      }
+    },
+    {
+      "id": "theflightdeal:https://www.theflightdeal.com/2026/12/22/air-canada-miami-hong-kong-930-roundtrip-including-all-taxes/",
+      "tab": "flights",
+      "title": "MIA to Hong Kong",
+      "airline": "Air Canada",
+      "origin": "MIA",
+      "destination": "Hong Kong",
+      "price_usd": 930,
+      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
+      "miles_total": 17960,
+      "miles_per_dollar": 19.3,
+      "tier": "look",
+      "cents_per_mile": 5.18,
+      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
+      "post_url": "https://www.theflightdeal.com/2026/12/22/air-canada-miami-hong-kong-930-roundtrip-including-all-taxes/",
+      "book_url": "https://www.google.com/travel/flights?q=Flights%20from%20MIA%20to%20HKG%20on%202027-04-19%20through%202027-04-26",
+      "status": "unverified_lead",
+      "verified_at": null,
+      "source": "The Flight Deal",
+      "first_seen": "2026-12-22T17:23:22.000Z",
+      "last_checked": "2026-12-22T19:30:21.664Z",
+      "expires": {
+        "date": "2026-12-25",
+        "reason": "Source gave no end date; fares like this usually last a few days."
+      },
+      "florida": {
+        "how": "Departs MIA. Drive (about 3.5 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
+        "total_trip_cost_usd": null,
+        "cost_note": "$930 fare plus getting to MIA (not priced)."
+      },
+      "booking": {
+        "via": "Google Flights",
+        "to": "HKG",
+        "dates": {
+          "depart": "2027-04-19",
+          "return": "2027-04-26"
+        },
+        "airline_url": "https://www.google.com/flights",
         "promo_code": null
       }
     },
@@ -81,7 +122,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-19T19:18:57.000Z",
-      "last_checked": "2026-12-22T11:53:16.209Z",
+      "last_checked": "2026-12-22T19:30:19.564Z",
       "expires": {
         "date": "2026-12-22",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -121,7 +162,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-21T17:23:06.000Z",
-      "last_checked": "2026-12-22T11:53:18.065Z",
+      "last_checked": "2026-12-22T19:30:19.564Z",
       "expires": {
         "date": "2026-12-24",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -162,7 +203,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-19T17:23:52.000Z",
-      "last_checked": "2026-12-22T11:53:16.209Z",
+      "last_checked": "2026-12-22T19:30:19.564Z",
       "expires": {
         "date": "2026-12-22",
         "reason": "Source gave no end date; fares like this usually last a few days."
