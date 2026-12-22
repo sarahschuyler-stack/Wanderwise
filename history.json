@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-22T11:53:16.209Z",
+    "total": 4,
+    "top_tier": 0,
+    "added": [],
+    "removed": [],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 1 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 0
+  },
+  {
     "at": "2026-12-22T03:59:51.897Z",
     "total": 4,
     "top_tier": 0,
