@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T00:36:28.019Z",
+  "updated_at": "2026-12-23T07:29:02.128Z",
   "rules": {
     "worth_a_look_miles_per_dollar": 15,
     "min_miles_per_dollar": 20,
@@ -41,7 +41,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-20T19:18:33.000Z",
-      "last_checked": "2026-12-23T00:36:28.019Z",
+      "last_checked": "2026-12-23T07:29:02.128Z",
       "expires": {
         "date": "2026-12-23",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -81,7 +81,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-22T17:23:22.000Z",
-      "last_checked": "2026-12-23T00:36:29.630Z",
+      "last_checked": "2026-12-23T07:29:03.778Z",
       "expires": {
         "date": "2026-12-25",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -122,7 +122,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-21T17:23:06.000Z",
-      "last_checked": "2026-12-23T00:36:28.019Z",
+      "last_checked": "2026-12-23T07:29:02.128Z",
       "expires": {
         "date": "2026-12-24",
         "reason": "Source gave no end date; fares like this usually last a few days."
