@@ -1,5 +1,21 @@
 [
   {
+    "at": "2026-12-23T21:25:44.462Z",
+    "total": 5,
+    "top_tier": 0,
+    "added": [
+      "FLL to Dallas",
+      "MIA to San Francisco"
+    ],
+    "removed": [],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 2 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 1,
+    "no_coordinates": 0
+  },
+  {
     "at": "2026-12-23T00:36:28.019Z",
     "total": 3,
     "top_tier": 0,
