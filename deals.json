@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T19:30:19.564Z",
+  "updated_at": "2026-12-23T00:36:28.019Z",
   "rules": {
     "worth_a_look_miles_per_dollar": 15,
     "min_miles_per_dollar": 20,
@@ -41,7 +41,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-20T19:18:33.000Z",
-      "last_checked": "2026-12-22T19:30:19.564Z",
+      "last_checked": "2026-12-23T00:36:28.019Z",
       "expires": {
         "date": "2026-12-23",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -81,7 +81,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-22T17:23:22.000Z",
-      "last_checked": "2026-12-22T19:30:21.664Z",
+      "last_checked": "2026-12-23T00:36:29.630Z",
       "expires": {
         "date": "2026-12-25",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -99,46 +99,6 @@
           "return": "2027-04-26"
         },
         "airline_url": "https://www.google.com/flights",
-        "promo_code": null
-      }
-    },
-    {
-      "id": "theflightdeal:https://www.theflightdeal.com/2026/12/19/delta-phoenix-orlando-florida-and-vice-versa-203-basic-economy-323-regular-economy-roundtrip-including-all-taxes/",
-      "tab": "flights",
-      "title": "MCO to Phoenix",
-      "airline": "Delta",
-      "origin": "MCO",
-      "destination": "Phoenix",
-      "price_usd": 203,
-      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
-      "miles_total": 3690,
-      "miles_per_dollar": 18.2,
-      "tier": "look",
-      "cents_per_mile": 5.5,
-      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
-      "post_url": "https://www.theflightdeal.com/2026/12/19/delta-phoenix-orlando-florida-and-vice-versa-203-basic-economy-323-regular-economy-roundtrip-including-all-taxes/",
-      "book_url": "https://www.google.com/travel/flights?q=Flights%20from%20MCO%20to%20PHX%20on%202027-02-06%20through%202027-02-09",
-      "status": "unverified_lead",
-      "verified_at": null,
-      "source": "The Flight Deal",
-      "first_seen": "2026-12-19T19:18:57.000Z",
-      "last_checked": "2026-12-22T19:30:19.564Z",
-      "expires": {
-        "date": "2026-12-22",
-        "reason": "Source gave no end date; fares like this usually last a few days."
-      },
-      "florida": {
-        "how": "Departs MCO. No positioning needed.",
-        "total_trip_cost_usd": 203
-      },
-      "booking": {
-        "via": "Google Flights",
-        "to": "PHX",
-        "dates": {
-          "depart": "2027-02-06",
-          "return": "2027-02-09"
-        },
-        "airline_url": "https://www.delta.com",
         "promo_code": null
       }
     },
@@ -162,7 +122,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-21T17:23:06.000Z",
-      "last_checked": "2026-12-22T19:30:19.564Z",
+      "last_checked": "2026-12-23T00:36:28.019Z",
       "expires": {
         "date": "2026-12-24",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -180,47 +140,6 @@
           "return": "2027-02-24"
         },
         "airline_url": "https://www.aa.com",
-        "promo_code": null
-      }
-    },
-    {
-      "id": "theflightdeal:https://www.theflightdeal.com/2026/12/19/delta-miami-auckland-new-zealand-955-basic-economy-1195-regular-economy-roundtrip-including-all-taxes/",
-      "tab": "flights",
-      "title": "MIA to Auckland, New Zealand",
-      "airline": "Delta",
-      "origin": "MIA",
-      "destination": "Auckland, New Zealand",
-      "price_usd": 955,
-      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
-      "miles_total": 16107,
-      "miles_per_dollar": 16.9,
-      "tier": "look",
-      "cents_per_mile": 5.93,
-      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
-      "post_url": "https://www.theflightdeal.com/2026/12/19/delta-miami-auckland-new-zealand-955-basic-economy-1195-regular-economy-roundtrip-including-all-taxes/",
-      "book_url": "https://www.google.com/travel/flights?q=Flights%20from%20MIA%20to%20AKL%20on%202027-02-01%20through%202027-02-08",
-      "status": "unverified_lead",
-      "verified_at": null,
-      "source": "The Flight Deal",
-      "first_seen": "2026-12-19T17:23:52.000Z",
-      "last_checked": "2026-12-22T19:30:19.564Z",
-      "expires": {
-        "date": "2026-12-22",
-        "reason": "Source gave no end date; fares like this usually last a few days."
-      },
-      "florida": {
-        "how": "Departs MIA. Drive (about 3.5 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
-        "total_trip_cost_usd": null,
-        "cost_note": "$955 fare plus getting to MIA (not priced)."
-      },
-      "booking": {
-        "via": "Google Flights",
-        "to": "AKL",
-        "dates": {
-          "depart": "2027-02-01",
-          "return": "2027-02-08"
-        },
-        "airline_url": "https://www.delta.com",
         "promo_code": null
       }
     }
