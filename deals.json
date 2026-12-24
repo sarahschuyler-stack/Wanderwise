@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T21:25:44.462Z",
+  "updated_at": "2026-12-24T02:50:12.548Z",
   "rules": {
     "worth_a_look_miles_per_dollar": 15,
     "min_miles_per_dollar": 20,
@@ -22,46 +22,6 @@
   ],
   "deals": [
     {
-      "id": "theflightdeal:https://www.theflightdeal.com/2026/12/20/delta-phoenix-tampa-florida-and-vice-versa-182-basic-economy-302-regular-economy-roundtrip-including-all-taxes/",
-      "tab": "flights",
-      "title": "TPA to Phoenix",
-      "airline": "Delta",
-      "origin": "TPA",
-      "destination": "Phoenix",
-      "price_usd": 182,
-      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
-      "miles_total": 3570,
-      "miles_per_dollar": 19.6,
-      "tier": "look",
-      "cents_per_mile": 5.1,
-      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
-      "post_url": "https://www.theflightdeal.com/2026/12/20/delta-phoenix-tampa-florida-and-vice-versa-182-basic-economy-302-regular-economy-roundtrip-including-all-taxes/",
-      "book_url": "https://www.google.com/travel/flights?q=Flights%20from%20TPA%20to%20PHX%20on%202027-02-06%20through%202027-02-09",
-      "status": "unverified_lead",
-      "verified_at": null,
-      "source": "The Flight Deal",
-      "first_seen": "2026-12-20T19:18:33.000Z",
-      "last_checked": "2026-12-23T21:25:44.462Z",
-      "expires": {
-        "date": "2026-12-23",
-        "reason": "Source gave no end date; fares like this usually last a few days."
-      },
-      "florida": {
-        "how": "Departs TPA. No positioning needed.",
-        "total_trip_cost_usd": 182
-      },
-      "booking": {
-        "via": "Google Flights",
-        "to": "PHX",
-        "dates": {
-          "depart": "2027-02-06",
-          "return": "2027-02-09"
-        },
-        "airline_url": "https://www.delta.com",
-        "promo_code": null
-      }
-    },
-    {
       "id": "theflightdeal:https://www.theflightdeal.com/2026/12/22/air-canada-miami-hong-kong-930-roundtrip-including-all-taxes/",
       "tab": "flights",
       "title": "MIA to Hong Kong",
@@ -81,7 +41,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-22T17:23:22.000Z",
-      "last_checked": "2026-12-23T21:25:44.462Z",
+      "last_checked": "2026-12-24T02:50:12.548Z",
       "expires": {
         "date": "2026-12-25",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -122,7 +82,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-23T17:43:28.000Z",
-      "last_checked": "2026-12-23T21:25:46.114Z",
+      "last_checked": "2026-12-24T02:50:14.878Z",
       "expires": {
         "date": "2026-12-26",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -163,7 +123,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-23T19:53:26.000Z",
-      "last_checked": "2026-12-23T21:25:46.114Z",
+      "last_checked": "2026-12-24T02:50:14.878Z",
       "expires": {
         "date": "2026-12-26",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -204,7 +164,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-21T17:23:06.000Z",
-      "last_checked": "2026-12-23T21:25:44.462Z",
+      "last_checked": "2026-12-24T02:50:12.548Z",
       "expires": {
         "date": "2026-12-24",
         "reason": "Source gave no end date; fares like this usually last a few days."
