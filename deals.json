@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T23:08:35.921Z",
+  "updated_at": "2026-12-25T03:15:25.727Z",
   "rules": {
     "worth_a_look_miles_per_dollar": 15,
     "min_miles_per_dollar": 20,
@@ -41,7 +41,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-22T17:23:22.000Z",
-      "last_checked": "2026-12-24T23:08:35.921Z",
+      "last_checked": "2026-12-25T03:15:25.727Z",
       "expires": {
         "date": "2026-12-25",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -82,7 +82,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-23T17:43:28.000Z",
-      "last_checked": "2026-12-24T23:08:35.921Z",
+      "last_checked": "2026-12-25T03:15:25.727Z",
       "expires": {
         "date": "2026-12-26",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -123,7 +123,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-23T19:53:26.000Z",
-      "last_checked": "2026-12-24T23:08:37.562Z",
+      "last_checked": "2026-12-25T03:15:27.599Z",
       "expires": {
         "date": "2026-12-26",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -141,47 +141,6 @@
           "return": "2027-02-08"
         },
         "airline_url": "https://www.united.com",
-        "promo_code": null
-      }
-    },
-    {
-      "id": "theflightdeal:https://www.theflightdeal.com/2026/12/21/american-miami-osaka-japan-901-basic-economy-1201-regular-economy-roundtrip-including-all-taxes/",
-      "tab": "flights",
-      "title": "MIA to Osaka, Japan",
-      "airline": "American",
-      "origin": "MIA",
-      "destination": "Osaka, Japan",
-      "price_usd": 901,
-      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
-      "miles_total": 15338,
-      "miles_per_dollar": 17,
-      "tier": "look",
-      "cents_per_mile": 5.87,
-      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
-      "post_url": "https://www.theflightdeal.com/2026/12/21/american-miami-osaka-japan-901-basic-economy-1201-regular-economy-roundtrip-including-all-taxes/",
-      "book_url": "https://www.google.com/travel/flights?q=Flights%20from%20MIA%20to%20OSA%20on%202027-02-17%20through%202027-02-24",
-      "status": "unverified_lead",
-      "verified_at": null,
-      "source": "The Flight Deal",
-      "first_seen": "2026-12-21T17:23:06.000Z",
-      "last_checked": "2026-12-24T23:08:35.921Z",
-      "expires": {
-        "date": "2026-12-24",
-        "reason": "Source gave no end date; fares like this usually last a few days."
-      },
-      "florida": {
-        "how": "Departs MIA. Drive (about 3.5 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
-        "total_trip_cost_usd": null,
-        "cost_note": "$901 fare plus getting to MIA (not priced)."
-      },
-      "booking": {
-        "via": "Google Flights",
-        "to": "OSA",
-        "dates": {
-          "depart": "2027-02-17",
-          "return": "2027-02-24"
-        },
-        "airline_url": "https://www.aa.com",
         "promo_code": null
       }
     },
@@ -205,7 +164,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-24T17:23:30.000Z",
-      "last_checked": "2026-12-24T23:08:37.562Z",
+      "last_checked": "2026-12-25T03:15:27.599Z",
       "expires": {
         "date": "2026-12-27",
         "reason": "Source gave no end date; fares like this usually last a few days."
