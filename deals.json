@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T17:52:32.762Z",
+  "updated_at": "2026-12-25T23:05:55.532Z",
   "rules": {
     "worth_a_look_miles_per_dollar": 15,
     "min_miles_per_dollar": 20,
@@ -11,7 +11,7 @@
       "id": "theflightdeal",
       "name": "The Flight Deal",
       "ok": true,
-      "note": "16 posts read, 1 passed"
+      "note": "16 posts read, 2 passed"
     },
     {
       "id": "fly4free",
@@ -41,7 +41,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-22T17:23:22.000Z",
-      "last_checked": "2026-12-25T17:52:32.762Z",
+      "last_checked": "2026-12-25T23:05:55.532Z",
       "expires": {
         "date": "2026-12-25",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -82,7 +82,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-23T17:43:28.000Z",
-      "last_checked": "2026-12-25T17:52:32.762Z",
+      "last_checked": "2026-12-25T23:05:55.532Z",
       "expires": {
         "date": "2026-12-26",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -100,6 +100,47 @@
           "return": "2027-02-07"
         },
         "airline_url": "https://www.jetblue.com",
+        "promo_code": null
+      }
+    },
+    {
+      "id": "theflightdeal:https://www.theflightdeal.com/2026/12/25/american-los-angeles-miami-and-vice-versa-247-basic-economy-377-regular-economy-roundtrip-including-all-taxes/",
+      "tab": "flights",
+      "title": "MIA to Los Angeles",
+      "airline": "American",
+      "origin": "MIA",
+      "destination": "Los Angeles",
+      "price_usd": 247,
+      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
+      "miles_total": 4676,
+      "miles_per_dollar": 18.9,
+      "tier": "look",
+      "cents_per_mile": 5.28,
+      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
+      "post_url": "https://www.theflightdeal.com/2026/12/25/american-los-angeles-miami-and-vice-versa-247-basic-economy-377-regular-economy-roundtrip-including-all-taxes/",
+      "book_url": "https://www.google.com/travel/flights?q=Flights%20from%20MIA%20to%20LAX%20on%202027-02-04%20through%202027-02-08",
+      "status": "unverified_lead",
+      "verified_at": null,
+      "source": "The Flight Deal",
+      "first_seen": "2026-12-25T17:53:06.000Z",
+      "last_checked": "2026-12-25T23:05:57.249Z",
+      "expires": {
+        "date": "2026-12-28",
+        "reason": "Source gave no end date; fares like this usually last a few days."
+      },
+      "florida": {
+        "how": "Departs MIA. Drive (about 3.5 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
+        "total_trip_cost_usd": null,
+        "cost_note": "$247 fare plus getting to MIA (not priced)."
+      },
+      "booking": {
+        "via": "Google Flights",
+        "to": "LAX",
+        "dates": {
+          "depart": "2027-02-04",
+          "return": "2027-02-08"
+        },
+        "airline_url": "https://www.aa.com",
         "promo_code": null
       }
     },
@@ -123,7 +164,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-23T19:53:26.000Z",
-      "last_checked": "2026-12-25T17:52:32.762Z",
+      "last_checked": "2026-12-25T23:05:55.532Z",
       "expires": {
         "date": "2026-12-26",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -164,7 +205,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-25T17:23:56.000Z",
-      "last_checked": "2026-12-25T17:52:34.362Z",
+      "last_checked": "2026-12-25T23:05:57.249Z",
       "expires": {
         "date": "2026-12-28",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -205,7 +246,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-24T17:23:30.000Z",
-      "last_checked": "2026-12-25T17:52:32.762Z",
+      "last_checked": "2026-12-25T23:05:55.532Z",
       "expires": {
         "date": "2026-12-27",
         "reason": "Source gave no end date; fares like this usually last a few days."
