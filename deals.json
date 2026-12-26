@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T23:05:55.532Z",
+  "updated_at": "2026-12-26T03:12:08.463Z",
   "rules": {
     "worth_a_look_miles_per_dollar": 15,
     "min_miles_per_dollar": 20,
@@ -22,47 +22,6 @@
   ],
   "deals": [
     {
-      "id": "theflightdeal:https://www.theflightdeal.com/2026/12/22/air-canada-miami-hong-kong-930-roundtrip-including-all-taxes/",
-      "tab": "flights",
-      "title": "MIA to Hong Kong",
-      "airline": "Air Canada",
-      "origin": "MIA",
-      "destination": "Hong Kong",
-      "price_usd": 930,
-      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
-      "miles_total": 17960,
-      "miles_per_dollar": 19.3,
-      "tier": "look",
-      "cents_per_mile": 5.18,
-      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
-      "post_url": "https://www.theflightdeal.com/2026/12/22/air-canada-miami-hong-kong-930-roundtrip-including-all-taxes/",
-      "book_url": "https://www.google.com/travel/flights?q=Flights%20from%20MIA%20to%20HKG%20on%202027-04-19%20through%202027-04-26",
-      "status": "unverified_lead",
-      "verified_at": null,
-      "source": "The Flight Deal",
-      "first_seen": "2026-12-22T17:23:22.000Z",
-      "last_checked": "2026-12-25T23:05:55.532Z",
-      "expires": {
-        "date": "2026-12-25",
-        "reason": "Source gave no end date; fares like this usually last a few days."
-      },
-      "florida": {
-        "how": "Departs MIA. Drive (about 3.5 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
-        "total_trip_cost_usd": null,
-        "cost_note": "$930 fare plus getting to MIA (not priced)."
-      },
-      "booking": {
-        "via": "Google Flights",
-        "to": "HKG",
-        "dates": {
-          "depart": "2027-04-19",
-          "return": "2027-04-26"
-        },
-        "airline_url": "https://www.google.com/flights",
-        "promo_code": null
-      }
-    },
-    {
       "id": "theflightdeal:https://www.theflightdeal.com/2026/12/23/jetblue-dallas-fort-lauderdale-and-vice-versa-117-basic-economy-177-regular-economy-roundtrip-including-all-taxes/",
       "tab": "flights",
       "title": "FLL to Dallas",
@@ -82,7 +41,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-23T17:43:28.000Z",
-      "last_checked": "2026-12-25T23:05:55.532Z",
+      "last_checked": "2026-12-26T03:12:08.463Z",
       "expires": {
         "date": "2026-12-26",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -123,7 +82,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-25T17:53:06.000Z",
-      "last_checked": "2026-12-25T23:05:57.249Z",
+      "last_checked": "2026-12-26T03:12:20.616Z",
       "expires": {
         "date": "2026-12-28",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -164,7 +123,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-23T19:53:26.000Z",
-      "last_checked": "2026-12-25T23:05:55.532Z",
+      "last_checked": "2026-12-26T03:12:08.463Z",
       "expires": {
         "date": "2026-12-26",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -205,7 +164,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-25T17:23:56.000Z",
-      "last_checked": "2026-12-25T23:05:57.249Z",
+      "last_checked": "2026-12-26T03:12:20.616Z",
       "expires": {
         "date": "2026-12-28",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -246,7 +205,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-24T17:23:30.000Z",
-      "last_checked": "2026-12-25T23:05:55.532Z",
+      "last_checked": "2026-12-26T03:12:08.463Z",
       "expires": {
         "date": "2026-12-27",
         "reason": "Source gave no end date; fares like this usually last a few days."
