@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T16:55:29.594Z",
+  "updated_at": "2026-12-26T21:00:24.583Z",
   "rules": {
     "worth_a_look_miles_per_dollar": 15,
     "min_miles_per_dollar": 20,
@@ -11,7 +11,7 @@
       "id": "theflightdeal",
       "name": "The Flight Deal",
       "ok": true,
-      "note": "16 posts read, 2 passed"
+      "note": "16 posts read, 1 passed"
     },
     {
       "id": "fly4free",
@@ -21,6 +21,47 @@
     }
   ],
   "deals": [
+    {
+      "id": "theflightdeal:https://www.theflightdeal.com/2026/12/26/delta-miami-dubai-united-arab-emirates-749-roundtrip-including-all-taxes/",
+      "tab": "flights",
+      "title": "MIA to Dubai, United Arab Emirates",
+      "airline": "Delta",
+      "origin": "MIA",
+      "destination": "Dubai, United Arab Emirates",
+      "price_usd": 749,
+      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
+      "miles_total": 15666,
+      "miles_per_dollar": 20.9,
+      "tier": "steal",
+      "cents_per_mile": 4.78,
+      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
+      "post_url": "https://www.theflightdeal.com/2026/12/26/delta-miami-dubai-united-arab-emirates-749-roundtrip-including-all-taxes/",
+      "book_url": "https://www.google.com/travel/flights?q=Flights%20from%20MIA%20to%20DXB%20on%202027-03-16%20through%202027-03-23",
+      "status": "unverified_lead",
+      "verified_at": null,
+      "source": "The Flight Deal",
+      "first_seen": "2026-12-26T17:23:27.000Z",
+      "last_checked": "2026-12-26T21:00:26.782Z",
+      "expires": {
+        "date": "2026-12-29",
+        "reason": "Source gave no end date; fares like this usually last a few days."
+      },
+      "florida": {
+        "how": "Departs MIA. Drive (about 3.5 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
+        "total_trip_cost_usd": null,
+        "cost_note": "$749 fare plus getting to MIA (not priced)."
+      },
+      "booking": {
+        "via": "Google Flights",
+        "to": "DXB",
+        "dates": {
+          "depart": "2027-03-16",
+          "return": "2027-03-23"
+        },
+        "airline_url": "https://www.delta.com",
+        "promo_code": null
+      }
+    },
     {
       "id": "theflightdeal:https://www.theflightdeal.com/2026/12/23/jetblue-dallas-fort-lauderdale-and-vice-versa-117-basic-economy-177-regular-economy-roundtrip-including-all-taxes/",
       "tab": "flights",
@@ -41,7 +82,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-23T17:43:28.000Z",
-      "last_checked": "2026-12-26T16:55:29.594Z",
+      "last_checked": "2026-12-26T21:00:24.583Z",
       "expires": {
         "date": "2026-12-26",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -82,7 +123,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-25T17:53:06.000Z",
-      "last_checked": "2026-12-26T16:55:31.167Z",
+      "last_checked": "2026-12-26T21:00:24.583Z",
       "expires": {
         "date": "2026-12-28",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -123,7 +164,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-23T19:53:26.000Z",
-      "last_checked": "2026-12-26T16:55:29.594Z",
+      "last_checked": "2026-12-26T21:00:24.583Z",
       "expires": {
         "date": "2026-12-26",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -164,7 +205,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-25T17:23:56.000Z",
-      "last_checked": "2026-12-26T16:55:31.167Z",
+      "last_checked": "2026-12-26T21:00:24.583Z",
       "expires": {
         "date": "2026-12-28",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -205,7 +246,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-24T17:23:30.000Z",
-      "last_checked": "2026-12-26T16:55:29.594Z",
+      "last_checked": "2026-12-26T21:00:24.583Z",
       "expires": {
         "date": "2026-12-27",
         "reason": "Source gave no end date; fares like this usually last a few days."
