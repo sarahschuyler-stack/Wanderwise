@@ -1,5 +1,20 @@
 [
   {
+    "at": "2026-12-28T01:25:54.095Z",
+    "total": 3,
+    "top_tier": 1,
+    "added": [],
+    "removed": [
+      "MIA to Seoul, South Korea"
+    ],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 0 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 1
+  },
+  {
     "at": "2026-12-27T00:57:52.508Z",
     "total": 4,
     "top_tier": 1,
