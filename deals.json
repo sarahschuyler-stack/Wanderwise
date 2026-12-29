@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T12:53:41.427Z",
+  "updated_at": "2026-12-29T20:53:59.580Z",
   "rules": {
     "worth_a_look_miles_per_dollar": 15,
     "min_miles_per_dollar": 20,
@@ -11,7 +11,7 @@
       "id": "theflightdeal",
       "name": "The Flight Deal",
       "ok": true,
-      "note": "16 posts read, 0 passed"
+      "note": "16 posts read, 1 passed"
     },
     {
       "id": "fly4free",
@@ -41,7 +41,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-26T17:23:27.000Z",
-      "last_checked": "2026-12-29T12:53:41.427Z",
+      "last_checked": "2026-12-29T20:53:59.580Z",
       "expires": {
         "date": "2026-12-29",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -59,6 +59,47 @@
           "return": "2027-03-23"
         },
         "airline_url": "https://www.delta.com",
+        "promo_code": null
+      }
+    },
+    {
+      "id": "theflightdeal:https://www.theflightdeal.com/2026/12/29/icelandair-miami-oslo-norway-568-basic-economy-688-regular-economy-roundtrip-including-all-taxes/",
+      "tab": "flights",
+      "title": "MIA to Oslo, Norway",
+      "airline": "Icelandair",
+      "origin": "MIA",
+      "destination": "Oslo, Norway",
+      "price_usd": 568,
+      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
+      "miles_total": 9464,
+      "miles_per_dollar": 16.7,
+      "tier": "look",
+      "cents_per_mile": 6,
+      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
+      "post_url": "https://www.theflightdeal.com/2026/12/29/icelandair-miami-oslo-norway-568-basic-economy-688-regular-economy-roundtrip-including-all-taxes/",
+      "book_url": "https://www.google.com/travel/flights?q=Flights%20from%20MIA%20to%20OSL%20on%202027-01-13%20through%202027-01-21",
+      "status": "unverified_lead",
+      "verified_at": null,
+      "source": "The Flight Deal",
+      "first_seen": "2026-12-29T17:23:13.000Z",
+      "last_checked": "2026-12-29T20:54:01.508Z",
+      "expires": {
+        "date": "2027-01-01",
+        "reason": "Source gave no end date; fares like this usually last a few days."
+      },
+      "florida": {
+        "how": "Departs MIA. Drive (about 3.5 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
+        "total_trip_cost_usd": null,
+        "cost_note": "$568 fare plus getting to MIA (not priced)."
+      },
+      "booking": {
+        "via": "Google Flights",
+        "to": "OSL",
+        "dates": {
+          "depart": "2027-01-13",
+          "return": "2027-01-21"
+        },
+        "airline_url": "https://www.icelandair.com",
         "promo_code": null
       }
     }
