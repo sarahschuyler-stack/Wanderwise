@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T20:57:11.445Z",
+  "updated_at": "2026-12-29T03:48:48.662Z",
   "rules": {
     "worth_a_look_miles_per_dollar": 15,
     "min_miles_per_dollar": 20,
@@ -41,7 +41,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-26T17:23:27.000Z",
-      "last_checked": "2026-12-28T20:57:11.445Z",
+      "last_checked": "2026-12-29T03:48:48.662Z",
       "expires": {
         "date": "2026-12-29",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -59,88 +59,6 @@
           "return": "2027-03-23"
         },
         "airline_url": "https://www.delta.com",
-        "promo_code": null
-      }
-    },
-    {
-      "id": "theflightdeal:https://www.theflightdeal.com/2026/12/25/american-los-angeles-miami-and-vice-versa-247-basic-economy-377-regular-economy-roundtrip-including-all-taxes/",
-      "tab": "flights",
-      "title": "MIA to Los Angeles",
-      "airline": "American",
-      "origin": "MIA",
-      "destination": "Los Angeles",
-      "price_usd": 247,
-      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
-      "miles_total": 4676,
-      "miles_per_dollar": 18.9,
-      "tier": "look",
-      "cents_per_mile": 5.28,
-      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
-      "post_url": "https://www.theflightdeal.com/2026/12/25/american-los-angeles-miami-and-vice-versa-247-basic-economy-377-regular-economy-roundtrip-including-all-taxes/",
-      "book_url": "https://www.google.com/travel/flights?q=Flights%20from%20MIA%20to%20LAX%20on%202027-02-04%20through%202027-02-08",
-      "status": "unverified_lead",
-      "verified_at": null,
-      "source": "The Flight Deal",
-      "first_seen": "2026-12-25T17:53:06.000Z",
-      "last_checked": "2026-12-28T20:57:11.445Z",
-      "expires": {
-        "date": "2026-12-28",
-        "reason": "Source gave no end date; fares like this usually last a few days."
-      },
-      "florida": {
-        "how": "Departs MIA. Drive (about 3.5 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
-        "total_trip_cost_usd": null,
-        "cost_note": "$247 fare plus getting to MIA (not priced)."
-      },
-      "booking": {
-        "via": "Google Flights",
-        "to": "LAX",
-        "dates": {
-          "depart": "2027-02-04",
-          "return": "2027-02-08"
-        },
-        "airline_url": "https://www.aa.com",
-        "promo_code": null
-      }
-    },
-    {
-      "id": "theflightdeal:https://www.theflightdeal.com/2026/12/25/air-canada-miami-seoul-south-korea-913-roundtrip-including-all-taxes/",
-      "tab": "flights",
-      "title": "MIA to Seoul, South Korea",
-      "airline": "Air Canada",
-      "origin": "MIA",
-      "destination": "Seoul, South Korea",
-      "price_usd": 913,
-      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
-      "miles_total": 15469,
-      "miles_per_dollar": 16.9,
-      "tier": "look",
-      "cents_per_mile": 5.9,
-      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
-      "post_url": "https://www.theflightdeal.com/2026/12/25/air-canada-miami-seoul-south-korea-913-roundtrip-including-all-taxes/",
-      "book_url": "https://www.google.com/travel/flights?q=Flights%20from%20MIA%20to%20ICN%20on%202027-01-15%20through%202027-01-23",
-      "status": "unverified_lead",
-      "verified_at": null,
-      "source": "The Flight Deal",
-      "first_seen": "2026-12-25T17:23:56.000Z",
-      "last_checked": "2026-12-28T20:57:11.445Z",
-      "expires": {
-        "date": "2026-12-28",
-        "reason": "Source gave no end date; fares like this usually last a few days."
-      },
-      "florida": {
-        "how": "Departs MIA. Drive (about 3.5 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
-        "total_trip_cost_usd": null,
-        "cost_note": "$913 fare plus getting to MIA (not priced)."
-      },
-      "booking": {
-        "via": "Google Flights",
-        "to": "ICN",
-        "dates": {
-          "depart": "2027-01-15",
-          "return": "2027-01-23"
-        },
-        "airline_url": "https://www.google.com/flights",
         "promo_code": null
       }
     }
