@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T20:53:59.580Z",
+  "updated_at": "2026-12-30T01:59:49.422Z",
   "rules": {
     "worth_a_look_miles_per_dollar": 15,
     "min_miles_per_dollar": 20,
@@ -22,47 +22,6 @@
   ],
   "deals": [
     {
-      "id": "theflightdeal:https://www.theflightdeal.com/2026/12/26/delta-miami-dubai-united-arab-emirates-749-roundtrip-including-all-taxes/",
-      "tab": "flights",
-      "title": "MIA to Dubai, United Arab Emirates",
-      "airline": "Delta",
-      "origin": "MIA",
-      "destination": "Dubai, United Arab Emirates",
-      "price_usd": 749,
-      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
-      "miles_total": 15666,
-      "miles_per_dollar": 20.9,
-      "tier": "steal",
-      "cents_per_mile": 4.78,
-      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
-      "post_url": "https://www.theflightdeal.com/2026/12/26/delta-miami-dubai-united-arab-emirates-749-roundtrip-including-all-taxes/",
-      "book_url": "https://www.google.com/travel/flights?q=Flights%20from%20MIA%20to%20DXB%20on%202027-03-16%20through%202027-03-23",
-      "status": "unverified_lead",
-      "verified_at": null,
-      "source": "The Flight Deal",
-      "first_seen": "2026-12-26T17:23:27.000Z",
-      "last_checked": "2026-12-29T20:53:59.580Z",
-      "expires": {
-        "date": "2026-12-29",
-        "reason": "Source gave no end date; fares like this usually last a few days."
-      },
-      "florida": {
-        "how": "Departs MIA. Drive (about 3.5 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
-        "total_trip_cost_usd": null,
-        "cost_note": "$749 fare plus getting to MIA (not priced)."
-      },
-      "booking": {
-        "via": "Google Flights",
-        "to": "DXB",
-        "dates": {
-          "depart": "2027-03-16",
-          "return": "2027-03-23"
-        },
-        "airline_url": "https://www.delta.com",
-        "promo_code": null
-      }
-    },
-    {
       "id": "theflightdeal:https://www.theflightdeal.com/2026/12/29/icelandair-miami-oslo-norway-568-basic-economy-688-regular-economy-roundtrip-including-all-taxes/",
       "tab": "flights",
       "title": "MIA to Oslo, Norway",
@@ -82,7 +41,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-29T17:23:13.000Z",
-      "last_checked": "2026-12-29T20:54:01.508Z",
+      "last_checked": "2026-12-30T01:59:51.166Z",
       "expires": {
         "date": "2027-01-01",
         "reason": "Source gave no end date; fares like this usually last a few days."
