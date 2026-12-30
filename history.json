@@ -1,5 +1,20 @@
 [
   {
+    "at": "2026-12-30T17:51:09.923Z",
+    "total": 2,
+    "top_tier": 0,
+    "added": [
+      "MIA to New Delhi, India"
+    ],
+    "removed": [],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 1 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 0
+  },
+  {
     "at": "2026-12-30T01:59:49.422Z",
     "total": 1,
     "top_tier": 0,

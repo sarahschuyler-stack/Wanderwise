@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T09:39:11.951Z",
+  "updated_at": "2026-12-30T17:51:09.923Z",
   "rules": {
     "worth_a_look_miles_per_dollar": 15,
     "min_miles_per_dollar": 20,
@@ -22,6 +22,47 @@
   ],
   "deals": [
     {
+      "id": "theflightdeal:https://www.theflightdeal.com/2026/12/30/delta-miami-new-delhi-india-864-basic-economy-1014-regular-economy-roundtrip-including-all-taxes/",
+      "tab": "flights",
+      "title": "MIA to New Delhi, India",
+      "airline": "Delta",
+      "origin": "MIA",
+      "destination": "New Delhi, India",
+      "price_usd": 864,
+      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
+      "miles_total": 16785,
+      "miles_per_dollar": 19.4,
+      "tier": "look",
+      "cents_per_mile": 5.15,
+      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
+      "post_url": "https://www.theflightdeal.com/2026/12/30/delta-miami-new-delhi-india-864-basic-economy-1014-regular-economy-roundtrip-including-all-taxes/",
+      "book_url": "https://www.google.com/travel/flights?q=Flights%20from%20MIA%20to%20DEL%20on%202027-04-13%20through%202027-04-20",
+      "status": "unverified_lead",
+      "verified_at": null,
+      "source": "The Flight Deal",
+      "first_seen": "2026-12-30T17:23:48.000Z",
+      "last_checked": "2026-12-30T17:51:11.820Z",
+      "expires": {
+        "date": "2027-01-02",
+        "reason": "Source gave no end date; fares like this usually last a few days."
+      },
+      "florida": {
+        "how": "Departs MIA. Drive (about 3.5 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
+        "total_trip_cost_usd": null,
+        "cost_note": "$864 fare plus getting to MIA (not priced)."
+      },
+      "booking": {
+        "via": "Google Flights",
+        "to": "DEL",
+        "dates": {
+          "depart": "2027-04-13",
+          "return": "2027-04-20"
+        },
+        "airline_url": "https://www.delta.com",
+        "promo_code": null
+      }
+    },
+    {
       "id": "theflightdeal:https://www.theflightdeal.com/2026/12/29/icelandair-miami-oslo-norway-568-basic-economy-688-regular-economy-roundtrip-including-all-taxes/",
       "tab": "flights",
       "title": "MIA to Oslo, Norway",
@@ -41,7 +82,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-29T17:23:13.000Z",
-      "last_checked": "2026-12-30T09:39:13.772Z",
+      "last_checked": "2026-12-30T17:51:09.923Z",
       "expires": {
         "date": "2027-01-01",
         "reason": "Source gave no end date; fares like this usually last a few days."
