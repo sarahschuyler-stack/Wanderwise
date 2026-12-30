@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T17:51:09.923Z",
+  "updated_at": "2026-12-30T23:50:52.709Z",
   "rules": {
     "worth_a_look_miles_per_dollar": 15,
     "min_miles_per_dollar": 20,
@@ -11,7 +11,7 @@
       "id": "theflightdeal",
       "name": "The Flight Deal",
       "ok": true,
-      "note": "16 posts read, 1 passed"
+      "note": "16 posts read, 3 passed"
     },
     {
       "id": "fly4free",
@@ -21,6 +21,46 @@
     }
   ],
   "deals": [
+    {
+      "id": "theflightdeal:https://www.theflightdeal.com/2026/12/30/american-portland-tampa-florida-and-vice-versa-158-basic-economy-288-regular-economy-roundtrip-including-all-taxes-2/",
+      "tab": "flights",
+      "title": "TPA to Portland",
+      "airline": "American",
+      "origin": "TPA",
+      "destination": "Portland",
+      "price_usd": 158,
+      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
+      "miles_total": 4987,
+      "miles_per_dollar": 31.6,
+      "tier": "unicorn",
+      "cents_per_mile": 3.17,
+      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
+      "post_url": "https://www.theflightdeal.com/2026/12/30/american-portland-tampa-florida-and-vice-versa-158-basic-economy-288-regular-economy-roundtrip-including-all-taxes-2/",
+      "book_url": "https://www.google.com/travel/flights?q=Flights%20from%20TPA%20to%20PDX%20on%202027-02-06%20through%202027-02-09",
+      "status": "unverified_lead",
+      "verified_at": null,
+      "source": "The Flight Deal",
+      "first_seen": "2026-12-30T19:23:02.000Z",
+      "last_checked": "2026-12-30T23:50:54.479Z",
+      "expires": {
+        "date": "2027-01-02",
+        "reason": "Source gave no end date; fares like this usually last a few days."
+      },
+      "florida": {
+        "how": "Departs TPA. No positioning needed.",
+        "total_trip_cost_usd": 158
+      },
+      "booking": {
+        "via": "Google Flights",
+        "to": "PDX",
+        "dates": {
+          "depart": "2027-02-06",
+          "return": "2027-02-09"
+        },
+        "airline_url": "https://www.aa.com",
+        "promo_code": null
+      }
+    },
     {
       "id": "theflightdeal:https://www.theflightdeal.com/2026/12/30/delta-miami-new-delhi-india-864-basic-economy-1014-regular-economy-roundtrip-including-all-taxes/",
       "tab": "flights",
@@ -41,7 +81,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-30T17:23:48.000Z",
-      "last_checked": "2026-12-30T17:51:11.820Z",
+      "last_checked": "2026-12-30T23:50:54.479Z",
       "expires": {
         "date": "2027-01-02",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -59,6 +99,43 @@
           "return": "2027-04-20"
         },
         "airline_url": "https://www.delta.com",
+        "promo_code": null
+      }
+    },
+    {
+      "id": "theflightdeal:https://www.theflightdeal.com/2026/12/30/united-san-francisco-orlando-florida-and-vice-versa-260-basic-economy-390-regular-economy-roundtrip-including-all-taxes/",
+      "tab": "flights",
+      "title": "MCO to San Francisco",
+      "airline": "United",
+      "origin": "MCO",
+      "destination": "San Francisco",
+      "price_usd": 260,
+      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
+      "miles_total": 4883,
+      "miles_per_dollar": 18.8,
+      "tier": "look",
+      "cents_per_mile": 5.32,
+      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
+      "post_url": "https://www.theflightdeal.com/2026/12/30/united-san-francisco-orlando-florida-and-vice-versa-260-basic-economy-390-regular-economy-roundtrip-including-all-taxes/",
+      "book_url": "https://www.google.com/travel/flights?q=Flights%20from%20MCO%20to%20SFO",
+      "status": "unverified_lead",
+      "verified_at": null,
+      "source": "The Flight Deal",
+      "first_seen": "2026-12-30T19:53:40.000Z",
+      "last_checked": "2026-12-30T23:50:54.478Z",
+      "expires": {
+        "date": "2027-01-02",
+        "reason": "Source gave no end date; fares like this usually last a few days."
+      },
+      "florida": {
+        "how": "Departs MCO. No positioning needed.",
+        "total_trip_cost_usd": 260
+      },
+      "booking": {
+        "via": "Google Flights",
+        "to": "SFO",
+        "dates": null,
+        "airline_url": "https://www.united.com",
         "promo_code": null
       }
     },
@@ -82,7 +159,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-29T17:23:13.000Z",
-      "last_checked": "2026-12-30T17:51:09.923Z",
+      "last_checked": "2026-12-30T23:50:52.709Z",
       "expires": {
         "date": "2027-01-01",
         "reason": "Source gave no end date; fares like this usually last a few days."
