@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T15:32:10.560Z",
+  "updated_at": "2026-12-31T22:00:16.519Z",
   "rules": {
     "worth_a_look_miles_per_dollar": 15,
     "min_miles_per_dollar": 20,
@@ -22,6 +22,46 @@
   ],
   "deals": [
     {
+      "id": "theflightdeal:https://www.theflightdeal.com/2026/12/31/american-portland-orlando-florida-and-vice-versa-158-basic-economy-288-regular-economy-roundtrip-including-all-taxes-3/",
+      "tab": "flights",
+      "title": "MCO to Portland",
+      "airline": "American",
+      "origin": "MCO",
+      "destination": "Portland",
+      "price_usd": 158,
+      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
+      "miles_total": 5062,
+      "miles_per_dollar": 32,
+      "tier": "unicorn",
+      "cents_per_mile": 3.12,
+      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
+      "post_url": "https://www.theflightdeal.com/2026/12/31/american-portland-orlando-florida-and-vice-versa-158-basic-economy-288-regular-economy-roundtrip-including-all-taxes-3/",
+      "book_url": "https://www.google.com/travel/flights?q=Flights%20from%20MCO%20to%20PDX%20on%202027-01-20%20through%202027-01-27",
+      "status": "unverified_lead",
+      "verified_at": null,
+      "source": "The Flight Deal",
+      "first_seen": "2026-12-31T19:23:13.000Z",
+      "last_checked": "2026-12-31T22:00:18.803Z",
+      "expires": {
+        "date": "2027-01-03",
+        "reason": "Source gave no end date; fares like this usually last a few days."
+      },
+      "florida": {
+        "how": "Departs MCO. No positioning needed.",
+        "total_trip_cost_usd": 158
+      },
+      "booking": {
+        "via": "Google Flights",
+        "to": "PDX",
+        "dates": {
+          "depart": "2027-01-20",
+          "return": "2027-01-27"
+        },
+        "airline_url": "https://www.aa.com",
+        "promo_code": null
+      }
+    },
+    {
       "id": "theflightdeal:https://www.theflightdeal.com/2026/12/30/american-portland-tampa-florida-and-vice-versa-158-basic-economy-288-regular-economy-roundtrip-including-all-taxes-2/",
       "tab": "flights",
       "title": "TPA to Portland",
@@ -41,7 +81,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-30T19:23:02.000Z",
-      "last_checked": "2026-12-31T15:32:12.253Z",
+      "last_checked": "2026-12-31T22:00:16.519Z",
       "expires": {
         "date": "2027-01-02",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -81,7 +121,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-30T17:23:48.000Z",
-      "last_checked": "2026-12-31T15:32:12.253Z",
+      "last_checked": "2026-12-31T22:00:16.519Z",
       "expires": {
         "date": "2027-01-02",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -122,7 +162,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-30T19:53:40.000Z",
-      "last_checked": "2026-12-31T15:32:12.252Z",
+      "last_checked": "2026-12-31T22:00:18.803Z",
       "expires": {
         "date": "2027-01-02",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -136,6 +176,47 @@
         "to": "SFO",
         "dates": null,
         "airline_url": "https://www.united.com",
+        "promo_code": null
+      }
+    },
+    {
+      "id": "theflightdeal:https://www.theflightdeal.com/2026/12/31/icelandair-miami-brussels-belgium-536-basic-economy-696-regular-economy-roundtrip-including-all-taxes/",
+      "tab": "flights",
+      "title": "MIA to Brussels, Belgium",
+      "airline": "Icelandair",
+      "origin": "MIA",
+      "destination": "Brussels, Belgium",
+      "price_usd": 536,
+      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
+      "miles_total": 9270,
+      "miles_per_dollar": 17.3,
+      "tier": "look",
+      "cents_per_mile": 5.78,
+      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
+      "post_url": "https://www.theflightdeal.com/2026/12/31/icelandair-miami-brussels-belgium-536-basic-economy-696-regular-economy-roundtrip-including-all-taxes/",
+      "book_url": "https://www.google.com/travel/flights?q=Flights%20from%20MIA%20to%20BRU%20on%202027-02-08%20through%202027-02-16",
+      "status": "unverified_lead",
+      "verified_at": null,
+      "source": "The Flight Deal",
+      "first_seen": "2026-12-31T17:23:42.000Z",
+      "last_checked": "2026-12-31T22:00:18.803Z",
+      "expires": {
+        "date": "2027-01-03",
+        "reason": "Source gave no end date; fares like this usually last a few days."
+      },
+      "florida": {
+        "how": "Departs MIA. Drive (about 3.5 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
+        "total_trip_cost_usd": null,
+        "cost_note": "$536 fare plus getting to MIA (not priced)."
+      },
+      "booking": {
+        "via": "Google Flights",
+        "to": "BRU",
+        "dates": {
+          "depart": "2027-02-08",
+          "return": "2027-02-16"
+        },
+        "airline_url": "https://www.icelandair.com",
         "promo_code": null
       }
     },
@@ -159,7 +240,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-29T17:23:13.000Z",
-      "last_checked": "2026-12-31T15:32:10.560Z",
+      "last_checked": "2026-12-31T22:00:16.519Z",
       "expires": {
         "date": "2027-01-01",
         "reason": "Source gave no end date; fares like this usually last a few days."

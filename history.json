@@ -1,5 +1,21 @@
 [
   {
+    "at": "2026-12-31T22:00:16.519Z",
+    "total": 6,
+    "top_tier": 2,
+    "added": [
+      "MCO to Portland",
+      "MIA to Brussels, Belgium"
+    ],
+    "removed": [],
+    "sources": [
+      "ok: The Flight Deal (16 posts read, 3 passed)",
+      "ok: Fly4Free (50 posts read, 0 passed)"
+    ],
+    "rejected": 0,
+    "no_coordinates": 0
+  },
+  {
     "at": "2026-12-30T23:50:52.709Z",
     "total": 4,
     "top_tier": 1,
