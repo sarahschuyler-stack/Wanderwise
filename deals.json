@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T11:33:17.504Z",
+  "updated_at": "2027-01-01T20:11:49.567Z",
   "rules": {
     "worth_a_look_miles_per_dollar": 15,
     "min_miles_per_dollar": 20,
@@ -11,7 +11,7 @@
       "id": "theflightdeal",
       "name": "The Flight Deal",
       "ok": true,
-      "note": "16 posts read, 3 passed"
+      "note": "16 posts read, 1 passed"
     },
     {
       "id": "fly4free",
@@ -41,7 +41,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-31T19:23:13.000Z",
-      "last_checked": "2027-01-01T11:33:19.081Z",
+      "last_checked": "2027-01-01T20:11:49.567Z",
       "expires": {
         "date": "2027-01-03",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -81,7 +81,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-30T19:23:02.000Z",
-      "last_checked": "2027-01-01T11:33:17.504Z",
+      "last_checked": "2027-01-01T20:11:49.567Z",
       "expires": {
         "date": "2027-01-02",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -97,6 +97,44 @@
           "depart": "2027-02-06",
           "return": "2027-02-09"
         },
+        "airline_url": "https://www.aa.com",
+        "promo_code": null
+      }
+    },
+    {
+      "id": "theflightdeal:https://www.theflightdeal.com/2027/01/01/american-miami-san-diego-and-vice-versa-207-basic-economy-337-regular-economy-roundtrip-including-all-taxes/",
+      "tab": "flights",
+      "title": "MIA to San Diego",
+      "airline": "American",
+      "origin": "MIA",
+      "destination": "San Diego",
+      "price_usd": 207,
+      "price_basis": "Round trip, per person, all taxes included, basic economy. Price as published by the source.",
+      "miles_total": 4527,
+      "miles_per_dollar": 21.9,
+      "tier": "steal",
+      "cents_per_mile": 4.57,
+      "miles_note": "Straight-line distance there and back. Connections add miles, so the real figure is at least this good.",
+      "post_url": "https://www.theflightdeal.com/2027/01/01/american-miami-san-diego-and-vice-versa-207-basic-economy-337-regular-economy-roundtrip-including-all-taxes/",
+      "book_url": "https://www.google.com/travel/flights?q=Flights%20from%20MIA%20to%20SAN",
+      "status": "unverified_lead",
+      "verified_at": null,
+      "source": "The Flight Deal",
+      "first_seen": "2027-01-01T17:23:22.000Z",
+      "last_checked": "2027-01-01T20:11:51.242Z",
+      "expires": {
+        "date": "2027-01-04",
+        "reason": "Source gave no end date; fares like this usually last a few days."
+      },
+      "florida": {
+        "how": "Departs MIA. Drive (about 3.5 hours from MCO, 4 from TPA) or Brightline train from Orlando.",
+        "total_trip_cost_usd": null,
+        "cost_note": "$207 fare plus getting to MIA (not priced)."
+      },
+      "booking": {
+        "via": "Google Flights",
+        "to": "SAN",
+        "dates": null,
         "airline_url": "https://www.aa.com",
         "promo_code": null
       }
@@ -121,7 +159,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-30T17:23:48.000Z",
-      "last_checked": "2027-01-01T11:33:17.504Z",
+      "last_checked": "2027-01-01T20:11:49.567Z",
       "expires": {
         "date": "2027-01-02",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -162,7 +200,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-30T19:53:40.000Z",
-      "last_checked": "2027-01-01T11:33:19.081Z",
+      "last_checked": "2027-01-01T20:11:49.567Z",
       "expires": {
         "date": "2027-01-02",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -199,7 +237,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-31T17:23:42.000Z",
-      "last_checked": "2027-01-01T11:33:19.081Z",
+      "last_checked": "2027-01-01T20:11:49.567Z",
       "expires": {
         "date": "2027-01-03",
         "reason": "Source gave no end date; fares like this usually last a few days."
@@ -240,7 +278,7 @@
       "verified_at": null,
       "source": "The Flight Deal",
       "first_seen": "2026-12-29T17:23:13.000Z",
-      "last_checked": "2027-01-01T11:33:17.504Z",
+      "last_checked": "2027-01-01T20:11:49.567Z",
       "expires": {
         "date": "2027-01-01",
         "reason": "Source gave no end date; fares like this usually last a few days."
